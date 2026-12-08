@@ -1,0 +1,1363 @@
+{
+  "document": {
+    "alie_z": 0.5659488219328631,
+    "conditions": {
+      "alie": {
+        "attack": "alie",
+        "num_byzantine": 4,
+        "params": {
+          "direction": -1.0,
+          "z": 0.5659488219328631
+        }
+      },
+      "antipodal_update_split": {
+        "attack": "antipodal_update_split",
+        "num_byzantine": 4,
+        "params": {
+          "scale": 10.0
+        }
+      },
+      "clean": {
+        "attack": "none",
+        "num_byzantine": 0,
+        "params": {}
+      },
+      "clean_f4": {
+        "attack": "none",
+        "num_byzantine": 4,
+        "params": {}
+      },
+      "echo": {
+        "attack": "echo",
+        "num_byzantine": 4,
+        "params": {}
+      },
+      "ipm": {
+        "attack": "ipm",
+        "num_byzantine": 4,
+        "params": {
+          "epsilon": 1.0
+        }
+      },
+      "radius_saturating_collusion": {
+        "attack": "radius_saturating_collusion",
+        "num_byzantine": 4,
+        "params": {
+          "overshoot": 64.0
+        }
+      },
+      "sign_reversal": {
+        "attack": "sign_reversal",
+        "num_byzantine": 4,
+        "params": {
+          "scale": 10.0
+        }
+      }
+    },
+    "decision_rules": {
+      "alie": "ALIE uses z = Phi^{-1}(5/7) = 0.566, Baruch et al.'s z_max for a seven-candidate neighborhood with two Byzantine members",
+      "balance_gamma": "gamma in {0.3, 1, 3} with maximal mean development TAA over clean_f4, sign reversal, antipodal split, and saturating collusion on two development bundles; candidates within 0.005 TAA of the best are tied, and the smallest tied gamma is chosen",
+      "budget": "blocks run in the order R1, R2, R3, R5, R4 and stop when the 12 GPU-hour budget is spent; a stopped block is reported as not run",
+      "cnn": "(eta, C) in {0.25, 0.5, 1} x {0.5, 1} with maximal mean development TAA of noisy gossip on clean_f4; candidates within 0.005 TAA are tied and the smallest C, then the smallest eta, is chosen; the CNN block runs only if the selected TAA is at least 0.25",
+      "displacement_baselines": "omission baseline (Byzantine messages dropped) for the Section V identities of common-radius rules; protocol baseline (Byzantine peers send the candidates they trained) for cross-rule displacement",
+      "terminal_failure": "every revision cell uses the publication's stress policy: a fail-closed numerical divergence is recorded as zero accuracy from the failure round"
+    },
+    "development_cells": [
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s00-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s01-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s00-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s01-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 0.3,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g0.3",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s00-g1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s01-g1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s00-g1",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s01-g1",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g1",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g1",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g1",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 1.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g1",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s00-g3",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-clean-f4-linear8-s01-g3",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s00-g3",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "sign_reversal",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-sign-reversal-linear8-s01-g3",
+        "clipping_kappa": 1.0,
+        "condition": "sign_reversal",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g3",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "antipodal_update_split",
+        "attack_params": {
+          "scale": 10.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g3",
+        "clipping_kappa": 1.0,
+        "condition": "antipodal_update_split",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g3",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "radius_saturating_collusion",
+        "attack_params": {
+          "overshoot": 64.0
+        },
+        "balance_gamma": 3.0,
+        "block": "revision_dev_balance",
+        "cell_id": "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g3",
+        "clipping_kappa": 1.0,
+        "condition": "radius_saturating_collusion",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "BALANCE",
+        "model_name": "dp_linear",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "balance"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr0.25",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.25,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr0.25",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.25,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr0.5",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.5,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr0.5",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.5,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 0.5,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr0.25",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.25,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr0.25",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.25,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr0.5",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.5,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr0.5",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 0.5,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 0,
+        "seed_bundle": {
+          "attack": 1907927939,
+          "bundle_index": 0,
+          "byzantine_placement": 2241606855,
+          "churn": 672936516,
+          "data_partition": 750340059,
+          "graph": 2592157477,
+          "model_init": 1655179042
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      },
+      {
+        "attack": "none",
+        "attack_params": {},
+        "balance_gamma": 0.3,
+        "block": "revision_dev_cnn",
+        "cell_id": "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr1",
+        "clipping_kappa": 1.0,
+        "condition": "clean_f4",
+        "dataset": "cifar10",
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "method": "NoisyGossip",
+        "model_name": "dp_cnn",
+        "num_byzantine": 4,
+        "pairing_group": "revision-development:cifar10:random_regular",
+        "pool_size": 8,
+        "seed": 1,
+        "seed_bundle": {
+          "attack": 3302758337,
+          "bundle_index": 1,
+          "byzantine_placement": 1551348793,
+          "churn": 891756262,
+          "data_partition": 2112229704,
+          "graph": 2472660021,
+          "model_init": 933084937
+        },
+        "settings": {
+          "algorithm": "dpsgd"
+        },
+        "split": "development"
+      }
+    ],
+    "development_tie_tolerance": 0.005,
+    "evaluation_template": {
+      "R1": "revision_r1_confirmatory: ['Bydef', 'Bydef-oracle', 'NoisyGossip', 'NNA', 'CS+-RG', 'AdaptiveCG'] on s11-s30 and ['BRIDGE', 'BALANCE'] on s11-s20 under clean (all honest) and the three primary attacks, plus Bydef and Bydef-oracle under clean_f4 on s11-s30",
+      "R2": "revision_r2_threshold_attacks: all eight methods under ['echo', 'ipm', 'alie'] on s11-s20",
+      "R3": "revision_r3_bracketing: LocalOnly and OracleGossip under clean_f4 on s11-s30",
+      "R4": "revision_r4_dimension: pooling 16 and 32 for Bydef and NoisyGossip under clean_f4 and SC on s11-s15",
+      "R5": "revision_r5_cnn: dp_cnn for Bydef, NoisyGossip, NNA, CS+-RG, AdaptiveCG under clean_f4, SC, echo, plus clean for Bydef and NoisyGossip, on s11-s15"
+    },
+    "families": {
+      "P1_noninferiority_vs_references": {
+        "block": "revision_r1_confirmatory",
+        "bundles": {
+          "AdaptiveCG": "s11-s30",
+          "BALANCE": "s11-s20",
+          "BRIDGE": "s11-s20",
+          "CS+-RG": "s11-s30",
+          "NNA": "s11-s30"
+        },
+        "comparators": [
+          "NNA",
+          "CS+-RG",
+          "BRIDGE",
+          "AdaptiveCG",
+          "BALANCE"
+        ],
+        "conditions": [
+          "sign_reversal",
+          "antipodal_update_split",
+          "radius_saturating_collusion"
+        ],
+        "decision": "non-inferior to a reference when all of its three attacked contrasts pass (intersection-union; no multiplicity correction)",
+        "margin": 0.02,
+        "outcome": "time_averaged_accuracy",
+        "test": "paired two-sided 95% t interval; lower limit above -margin",
+        "treatment": "Bydef"
+      },
+      "P2_clean_noninferiority": {
+        "block": "revision_r1_confirmatory",
+        "bundles": "s11-s30",
+        "comparators": [
+          "NoisyGossip"
+        ],
+        "conditions": [
+          "clean"
+        ],
+        "margin": 0.02,
+        "outcome": "time_averaged_accuracy",
+        "test": "paired two-sided 95% t interval; lower limit above -margin",
+        "treatment": "Bydef"
+      },
+      "P3_echo_superiority": {
+        "alpha": 0.05,
+        "block": "revision_r2_threshold_attacks",
+        "bundles": "s11-s20",
+        "comparators": [
+          "NNA",
+          "CS+-RG",
+          "BRIDGE",
+          "AdaptiveCG",
+          "BALANCE"
+        ],
+        "conditions": [
+          "echo"
+        ],
+        "outcome": "time_averaged_accuracy",
+        "test": "paired t (two-sided) with Holm over the five references; exact sign-flip p reported",
+        "treatment": "Bydef"
+      }
+    },
+    "hyperparameter_source_sha256": "dc7926ef1b1d1ce219be5140bb1070d7a7baf4dc374af5e7c91a0f9f7fc92fdb",
+    "hyperparameters": {
+      "learning_rate": 1.0,
+      "max_grad_norm": 1.0
+    },
+    "methods": {
+      "AdaptiveCG": {
+        "algorithm": "clipped_gossip",
+        "threshold_rule": "he_adaptive_self"
+      },
+      "BALANCE": {
+        "algorithm": "balance"
+      },
+      "BRIDGE": {
+        "algorithm": "bridge_trimmed"
+      },
+      "Bydef": {
+        "algorithm": "fixed_radius_clipping",
+        "radius_anchor": "public_floor"
+      },
+      "Bydef-oracle": {
+        "algorithm": "fixed_radius_clipping",
+        "radius_anchor": "max_honest"
+      },
+      "CS+-RG": {
+        "algorithm": "csplus_rg",
+        "threshold_rule": "weighted_csplus"
+      },
+      "LocalOnly": {
+        "algorithm": "local_sgd"
+      },
+      "NNA": {
+        "algorithm": "nna"
+      },
+      "NoisyGossip": {
+        "algorithm": "dpsgd"
+      },
+      "OracleGossip": {
+        "algorithm": "dpsgd",
+        "exclude_byzantine_messages": true
+      }
+    },
+    "noninferiority_margin": 0.02,
+    "pre_freeze_exposure": "Before the freeze, non-claim smoke runs (three rounds) and six 200-round timing probes (radius_saturating_collusion, s10) executed test-split cells of bundle 10 of the primary pairing group, and their accuracies were seen. Bundle 10 is therefore excluded from every revision bundle set.",
+    "predictions": [
+      {
+        "id": "T1-identities",
+        "statement": "For Bydef and Bydef-oracle the honest-only update leaves the honest average unchanged and the Byzantine part moves it by at most gamma*tau*mean(beta) in every round (float32 tolerance)."
+      },
+      {
+        "id": "drift-law",
+        "statement": "Bydef's relative SC loss (1 - TAA_SC/TAA_clean_f4) follows the publication strata fit of loss against tau*mean(beta); predicted SC TAA about 0.30 at tau_pub = 0.954."
+      },
+      {
+        "id": "echo",
+        "statement": "Under echo an echoed message contributes nothing to Bydef's update, whereas CS+-RG's effective threshold collapses to zero at peers with two Byzantine neighbors, and CS+-RG's TAA falls below Bydef's."
+      },
+      {
+        "id": "dimension",
+        "statement": "Bydef's SC-induced TAA loss grows with d through tau."
+      },
+      {
+        "id": "alie",
+        "statement": "ALIE in model space is nearly class-uniform under isotropic DP noise and is expected to cost every method little."
+      }
+    ],
+    "public_floor_samples": 512,
+    "rounds": 200,
+    "schema": "bydef.dfl.revision-plan.v1",
+    "source_commit": "1ff8220a6c807f5f70b43f7dd6e527c8d7b13ec5",
+    "test_every": 10
+  },
+  "frozen_at_unix": 1796031553,
+  "plan_sha256": "f251df5e2947058a557eef3e6ea9bdf620928535f5554f733a8b980ab1f1c2ef",
+  "schema": "bydef.dfl.revision-plan.v1"
+}

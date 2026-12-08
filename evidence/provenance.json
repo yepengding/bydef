@@ -1,0 +1,68 @@
+{
+  "comparison_plan_sha256": "f251df5e2947058a557eef3e6ea9bdf620928535f5554f733a8b980ab1f1c2ef",
+  "inputs": {
+    "comparison.jsonl.gz": "feca23ec462864957574184193322b1098ffc37a71da7ecb133fc938b13e3fc9",
+    "comparison/revision_seed_results.csv": "dc56d09da957b925880af972de20fea1f8fe82d6c74ed18ffe51ddc53b6e2efd",
+    "comparison/revision_statistics.json": "e3cac13051bb9c4c3a756e25d0df755fa43b01ecfe87f6a555ccdcf1b3760ecd",
+    "comparison_cells": "51b9e089bdbf328f626643e8d507699845dada4441d73b65e04729f194e87bde",
+    "comparison_full_validation": "5d5d4b175ef31bbd33fc1f2b612036a871b5edf1bbf260025cc7bc8438715c5b",
+    "comparison_plan": "439ed76847b26712f2797ad88223d90e9b55af11f85218ea36ccefcdf7c7a7a1",
+    "comparison_selection": "8306c08afbe86c6af4223c9b2f3009b6d8e8d93b4603ee39a4285ff4234f1e52",
+    "development.jsonl.gz": "b0f88129494ce833061eae7cc70c4a281150d9b7cb77b134318452bbdb8c249b",
+    "factor.jsonl.gz": "3bb115c25369ec361bfcd9180372bad78dd8fdbc6a1b1607ad5a1c5f6f69401e",
+    "factor/paired_statistics.json": "d210a5237439ad6873a1ba5c4a4f11aaafea59190ef6d51cbd7af6ec4438e14d",
+    "factor/seed_results.csv": "73a57d5c9f59e67102f62715a3cd4806d2917bbf1add743fb32b4e5fcab2d869",
+    "factor_full_validation": "cceb2bf4b01eb04f0b78c74970cb93d4e39c785df27401d5bc20a3c1479bea4a",
+    "factor_plan": "30b09f8bea4fd333926537d286407e39de1751d8cb544596ab5cd00701d14745",
+    "factor_selection": "dc7926ef1b1d1ce219be5140bb1070d7a7baf4dc374af5e7c91a0f9f7fc92fdb",
+    "original_figure_sources": "7fbe1f14ce767730b9a0250fdda3a152aea8d3b3111fe4d2ed026235edc8a93a"
+  },
+  "inventories": {
+    "comparison": {
+      "revision_r1_confirmatory": 600,
+      "revision_r2_threshold_attacks": 240,
+      "revision_r3_bracketing": 40,
+      "revision_r4_dimension": 40
+    },
+    "factor": {
+      "fashion_confirmation": 30,
+      "femnist_confirmation": 30,
+      "heterogeneity_adversary_sensitivity": 120,
+      "kappa_frontier": 60,
+      "multiprocess_emulator": 12,
+      "nonprivate_factorial": 80,
+      "oracle_backdoor_stress": 40,
+      "privacy_budget": 40,
+      "privacy_matched_robust_baselines": 80,
+      "title_core": 80,
+      "topology_dcliques": 30,
+      "topology_ring": 30
+    }
+  },
+  "reference_outputs": {
+    "attack_mechanism.png": "f8c65af35f67fa917007e7a39b13025b25c8d08a59001acdeba24aeffaad2ac2",
+    "clipping_geometry.png": "86357e0b1fd1fd1313870c33296afdb47d477c4df0a92323060af04fa2a59c78",
+    "drift_law.png": "eedea68b5390380783856fa41bb5f95ba9bd04407864a6400335b2b8ead02f4a",
+    "factor.clean_noninferiority": "27b55cc4c525c48761bf0661580b0cab1b0e21305be06eeae42b15fac41bb833",
+    "factor.family": "c42132f9efed2e3bd5ca0c665b61d9f59283669bb752f16d02ab28eb9bb4b0e9",
+    "factor.strata": "62e86e55a929392247b8eca7b4425893f967d0642114a4fd91e2c8d92ea6296f",
+    "figure_data.analysis": "884467005f0696faa2eec87b0856257354257983fcd4bf453d42bcd305252ca2",
+    "figure_data.drift_law": "acbffaf31925c9a8b44caf230e5b3aecb76b914ad96ca9d874bd485269c2fc5b",
+    "figure_data.fresh_noise_check": "a2d53c790f2d1726c35f5e894fcd47e0b3980e0b8c3f31e5a06250333561a7fa",
+    "figure_data.kappa_bound": "035f88d4e2dd14bd1f518428317c297628ee10760f26d2d8825caad647b4fa2e",
+    "figure_data.noise_ratio_by_epsilon": "fbdb0aa837aaaa823c1b378e41daaff66afc6fe1ef872f4068eb313bb00a8e62",
+    "figure_data.reference_replication": "b13314645f4d78f775c459b4745551947ed744fa1be2e2a97239ed9d68e28147",
+    "figure_data.revision_drift_points": "7ad209b483d04a53ecebb444f2f5145fb4f5ab29bf54b7bf390f1c0f332257f0",
+    "figure_data.revision_exposure": "ed4e620c0534e31a7df69eefa10814781fcdb2ec4a45d7b81e920162d7f2d6a2",
+    "figure_data.revision_mechanism": "22df828abc79095b29b672276120cf5b38239e1173137879ae38d07a391f0110",
+    "figure_data.strata": "3ae8274729ad2e02bfa43a4c857461d70f162695bd2dfcf1865f470f964b2a51",
+    "strata_effects.png": "de860fb4bf7baf869e26281f1a28efc39dea46a55ba7d6108a37ae0dd2b20c93",
+    "table_v.tex": "2baecef7d1489d24c2335aa5629b5792c06c5ab26003cd0d29165568c880870e",
+    "theory_check.png": "372ac17b05d088bdd131c68cdb862bfb0b5de46382e0a5366dd89c621cb8d6e1"
+  },
+  "schema": "bydef.tdsc.evidence.v1",
+  "source_commits": {
+    "comparison": "1ff8220a6c807f5f70b43f7dd6e527c8d7b13ec5",
+    "factor": "d209d95ad1e64cd02bbe5672e47fd66995536d36"
+  }
+}

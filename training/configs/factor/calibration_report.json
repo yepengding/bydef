@@ -1,0 +1,374 @@
+{
+  "claim_source": false,
+  "concurrency_outcome_invariance_gate": "tests/test_dfl_emulation.py",
+  "development_and_calibration_gpu_hour_cap": 6.0,
+  "development_and_calibration_gpu_hours": 0.8347375825063885,
+  "environment": {
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "git_sha": "d209d95ad1e64cd02bbe5672e47fd66995536d36",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_capability": "12.0",
+    "gpu_count": 1,
+    "locked_environment": {
+      "distributions": {
+        "cryptography": {
+          "installed": "46.0.3",
+          "locked": "46.0.3"
+        },
+        "dp-accounting": {
+          "installed": "0.6.0",
+          "locked": "0.6.0"
+        },
+        "matplotlib": {
+          "installed": "3.10.9",
+          "locked": "3.10.9"
+        },
+        "numpy": {
+          "installed": "2.2.6",
+          "locked": "2.2.6"
+        },
+        "opacus": {
+          "installed": "1.6.0",
+          "locked": "1.6.0"
+        },
+        "pyarrow": {
+          "installed": "25.0.0",
+          "locked": "25.0.0"
+        },
+        "pytest": {
+          "installed": "9.1.1",
+          "locked": "9.1.1"
+        },
+        "pytest-cov": {
+          "installed": "7.1.0",
+          "locked": "7.1.0"
+        },
+        "pyyaml": {
+          "installed": "6.0.3",
+          "locked": "6.0.3"
+        },
+        "randomgen": {
+          "installed": "2.3.0",
+          "locked": "2.3.0"
+        },
+        "scipy": {
+          "installed": "1.15.3",
+          "locked": "1.15.3"
+        },
+        "torch": {
+          "installed": "2.13.0",
+          "locked": "2.13.0"
+        },
+        "torchvision": {
+          "installed": "0.28.0",
+          "locked": "0.28.0"
+        },
+        "typer": {
+          "installed": "0.27.0",
+          "locked": "0.27.0"
+        }
+      },
+      "issues": [],
+      "lock_path": "poetry.lock",
+      "lock_sha256": "09e375858f8d161ce445b87b7b21c737af741b7d82459fff0b60329d636e70ab",
+      "ok": true,
+      "python": "3.10.19",
+      "schema": "bydef.locked-environment.v1"
+    },
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA GeForce RTX 5090, 610.74, 32607 MiB",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.10.19",
+    "torch": "2.13.0+cu130"
+  },
+  "full_plan_sha256": "25fff6279410fa7892121f629742fe807a95aef98ee800792d92b1f610e1f6a4",
+  "gpu_concurrency": 20,
+  "gpu_concurrency_candidates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    20
+  ],
+  "gpu_concurrency_results": [
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 1,
+      "failure": null,
+      "gpu_time_s": 79.498758373,
+      "peak_vram_fraction": 0.5422148618394823,
+      "peak_vram_mib": 17680
+    },
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 2,
+      "failure": null,
+      "gpu_time_s": 58.07313709,
+      "peak_vram_fraction": 0.5502806145919588,
+      "peak_vram_mib": 17943
+    },
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 4,
+      "failure": null,
+      "gpu_time_s": 54.791055804,
+      "peak_vram_fraction": 0.5465084184377588,
+      "peak_vram_mib": 17820
+    },
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 8,
+      "failure": null,
+      "gpu_time_s": 55.393699313,
+      "peak_vram_fraction": 0.5491152206581409,
+      "peak_vram_mib": 17905
+    },
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 16,
+      "failure": null,
+      "gpu_time_s": 54.76335704,
+      "peak_vram_fraction": 0.5496979176250498,
+      "peak_vram_mib": 17924
+    },
+    {
+      "below_80_percent": true,
+      "completed": true,
+      "concurrency": 20,
+      "failure": null,
+      "gpu_time_s": 54.213411565,
+      "peak_vram_fraction": 0.5464470819149262,
+      "peak_vram_mib": 17818
+    }
+  ],
+  "gpu_hour_cap": 30.0,
+  "implementation_conformance_sha256": "9379eadf434e34e7bb283d1365125c1dd6fa732b745fc78724c6b4ada416528f",
+  "phase_quantile": 0.9,
+  "privacy_diagnostic_calibration": [],
+  "safety_factor": {
+    "denominator": 4,
+    "numerator": 5
+  },
+  "schema": "bydef.dfl.calibration.v4",
+  "selected_tier": "t00",
+  "selection_sha256": "dc7926ef1b1d1ce219be5140bb1070d7a7baf4dc374af5e7c91a0f9f7fc92fdb",
+  "sentinels": [
+    {
+      "actual_seconds": 40.985815769,
+      "name": "slowest_simulator",
+      "projection_interval_seconds": [
+        28.6992391835,
+        71.74809795875001
+      ],
+      "stratum": "{\"attack_view_class\":\"none\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}",
+      "within_interval": true
+    },
+    {
+      "actual_seconds": 70.551192585,
+      "name": "private_emulator",
+      "projection_interval_seconds": [
+        35.459414898,
+        88.648537245
+      ],
+      "stratum": "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_emu\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}",
+      "within_interval": true
+    }
+  ],
+  "source_tree": {
+    "file_count": 91,
+    "git_dirty": false,
+    "sha256": "eecdd8b5131fbf3cceeb9ec3da1574586f2720e365548ed7252b5fdbce8c404a"
+  },
+  "status": "complete",
+  "tier_projected_gpu_hours": {
+    "t00": 7.185510183601769,
+    "t01": 6.759201531518431,
+    "t02": 6.29774949149412,
+    "t03": 5.982744307466338,
+    "t04": 4.712667727039237,
+    "t05": 4.394567529881254,
+    "t06": 4.076467332723269,
+    "t07": 3.6531084725809073,
+    "t08": 3.0007097327128447,
+    "t09": 2.1733419906312514,
+    "t10": 1.5440148166208336
+  },
+  "timing_strata": {
+    "{\"attack_view_class\":\"data_poisoning\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 33.558842268,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"data_poisoning\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 31.896918414,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_emu\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 75.272748362,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_emu\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 71.177962942,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 22.448722236,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 22.309964764,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"adaptive_clip\"}": {
+      "projected_200_round_seconds_before_safety": 30.594609203,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"coordinate_screen\"}": {
+      "projected_200_round_seconds_before_safety": 29.362425958,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"distance_selection\"}": {
+      "projected_200_round_seconds_before_safety": 28.649399333,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 33.113569444,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"threshold_clip\"}": {
+      "projected_200_round_seconds_before_safety": 29.499400057,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 28.781107971,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 57.398478367,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 37.860578187,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 44.692381537,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"none\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 26.472980737,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 23.529822715,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 22.231376208,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"adaptive_clip\"}": {
+      "projected_200_round_seconds_before_safety": 29.67343444,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"coordinate_screen\"}": {
+      "projected_200_round_seconds_before_safety": 31.865538943,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"distance_selection\"}": {
+      "projected_200_round_seconds_before_safety": 29.06973839,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 30.315036787,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"threshold_clip\"}": {
+      "projected_200_round_seconds_before_safety": 29.622444549,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 29.717637519,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 39.392398172,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 37.796941561,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 28.212707124,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"oracle\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 27.65129166,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_emu\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 70.918829796,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_emu\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 77.323715054,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 22.75011787,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"none\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 22.613052226,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"adaptive_clip\"}": {
+      "projected_200_round_seconds_before_safety": 30.269330245,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"coordinate_screen\"}": {
+      "projected_200_round_seconds_before_safety": 29.74532732,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"distance_selection\"}": {
+      "projected_200_round_seconds_before_safety": 29.400886457,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 30.51681231,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"threshold_clip\"}": {
+      "projected_200_round_seconds_before_safety": 29.697870261,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"cifar10\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:cifar10\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 30.781549532,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 54.564546576,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"femnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:femnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 38.783432191,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"fixed_radius\"}": {
+      "projected_200_round_seconds_before_safety": 27.489063468,
+      "replicas": 3
+    },
+    "{\"attack_view_class\":\"sender_local\",\"dataset\":\"fmnist\",\"degree\":6,\"evaluation_cadence\":10,\"execution_mode\":\"dfl_sim\",\"model_dimension_class\":\"auto:fmnist\",\"privacy_mode\":\"record_dp_sgd\",\"rule_cost_class\":\"weighted_mean\"}": {
+      "projected_200_round_seconds_before_safety": 26.924561474,
+      "replicas": 3
+    }
+  }
+}

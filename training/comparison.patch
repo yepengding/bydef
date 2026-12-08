@@ -1,0 +1,1164 @@
+--- a/bydef/attacks/strategies.py
++++ b/bydef/attacks/strategies.py
+@@ -538,6 +538,73 @@
+         )
+ 
+ 
++class Echo(MessageAttack):
++    """Threshold-deflation echo: return the recipient's own candidate.
++
++    Every Byzantine neighbor of honest ``i`` sends ``y_i`` itself, which it
++    receives from ``i`` in the same round (a rushing adversary on its own
++    edge).  The self-centered difference is zero, so for any rule whose
++    threshold is a fixed radius the message is equivalent to an omission.
++    Rules that derive a threshold from the distances of received messages see
++    their nearest-neighbor distances collapse to zero.
++    """
++
++    name = "echo"
++    view = "omniscient_recipient_view"
++
++    def craft_peer_message(self, sender, recipient, candidate, info=None):
++        info = info or {}
++        value = _copy_candidate(candidate)
++        candidates = _candidate_mapping(info)
++        recipient_raw = _lookup(candidates, recipient)
++        if recipient_raw is None:
++            raise ValueError("echo requires the recipient candidate")
++        return np.asarray(
++            _same_shape(recipient_raw, value, "recipient candidate"), dtype=value.dtype
++        )
++
++
++class InnerProductManipulation(MessageAttack):
++    """Inner-product manipulation (Xie et al., 2019) in difference form.
++
++    For honest recipient ``i`` every Byzantine neighbor sends
++    ``y_i - epsilon * mean_{l in N_i cap H}(y_l - y_i)``, the reflection of
++    the recipient's mean honest pull scaled by ``epsilon``.  With a small
++    ``epsilon`` the message stays inside the honest spread; dissensus is the
++    weight-normalized large-``epsilon`` variant.
++    """
++
++    name = "ipm"
++    view = "omniscient_recipient_view"
++
++    def craft_peer_message(self, sender, recipient, candidate, info=None):
++        info = info or {}
++        value = _copy_candidate(candidate)
++        candidates = _candidate_mapping(info)
++        byzantine = {str(item) for item in _peer_set(info.get("byzantine_senders"), sender)}
++        recipient_raw = _lookup(candidates, recipient)
++        if recipient_raw is None:
++            raise ValueError("ipm requires the recipient candidate")
++        recipient_candidate = _same_shape(recipient_raw, value, "recipient candidate")
++        epsilon = float(self.params.get("epsilon", 1.0))
++        if not np.isfinite(epsilon) or epsilon <= 0.0:
++            raise ValueError("ipm epsilon must be finite and positive")
++        pull = np.zeros_like(recipient_candidate, dtype=np.float64)
++        count = 0
++        for peer, raw_candidate in candidates.items():
++            if str(peer) in byzantine or str(peer) == str(recipient):
++                continue
++            pull += np.asarray(
++                _same_shape(raw_candidate, value, "honest candidate"), dtype=np.float64
++            ) - recipient_candidate
++            count += 1
++        if count == 0:
++            return np.asarray(recipient_candidate, dtype=value.dtype)
++        return np.asarray(
++            recipient_candidate - epsilon * pull / count, dtype=value.dtype
++        )
++
++
+ def _mixing_weights(info: Mapping[str, Any], recipient: Any) -> Mapping[Any, float]:
+     raw = info.get("mixing_weights", info.get("weights"))
+     if not isinstance(raw, Mapping):
+@@ -690,6 +757,8 @@
+         SandtrapPeerIsolation,
+         Sandtrap,
+         Backdoor,
++        Echo,
++        InnerProductManipulation,
+     )
+ }
+ 
+--- a/bydef/config/schema.py
++++ b/bydef/config/schema.py
+@@ -62,6 +62,8 @@
+ @dataclass
+ class ModelConfig:
+     name: str = "auto"  # auto picks a per-dataset default in models/registry
++    # dp_linear only: side of the fixed average-pooling grid (8 -> 8x8 inputs).
++    pool_size: int = 8
+ 
+ 
+ @dataclass
+@@ -118,6 +120,27 @@
+     churn_mean_outage: int = 3
+     clipping_kappa: float = 1.0
+     gpu_concurrency: int = 0  # 0 -> interactive auto; publication plans lock it
++    # Noise multiplier that anchors the clipping radius.  ``max_honest`` takes
++    # the largest calibrated honest multiplier (needs the honest set);
++    # ``public_floor`` calibrates the multiplier at the public worst-case
++    # sampling rate expected_batch_size / radius_floor_samples, which needs no
++    # honest identities.
++    radius_anchor: str = "max_honest"  # max_honest | public_floor
++    radius_floor_samples: int = 0
++    # Anchor of the public radius supplied to radius-aware adversaries.  Empty
++    # means "same as radius_anchor".  Revision cells fix it to public_floor so
++    # every compared method faces one adversary.
++    attack_radius_anchor: str = ""  # "" | max_honest | public_floor
++    # Oracle reference: honest recipients drop messages from the (known)
++    # Byzantine set, which moves their weight to the self weight.  Never a
++    # deployable rule; used only as an upper reference point.
++    exclude_byzantine_messages: bool = False
++    # BALANCE (Fang et al., CCS 2024) acceptance and aggregation parameters.
++    balance_gamma: float = 0.3
++    balance_kappa: float = 1.0
++    balance_alpha: float = 0.5
++    # Per-round counterfactual instrumentation (revision runs only).
++    instrumentation: str = "none"  # none | counterfactual_v1
+ 
+ 
+ @dataclass
+@@ -198,9 +221,28 @@
+     # Publication stress cells may treat a fail-closed numerical divergence as
+     # a measured zero-utility outcome.  Every other cell fails the artifact.
+     terminal_failure_policy: str = "fail"  # fail | stress_zero_utility_v1
+-
++    # Measure the rate at which honest models send triggered non-target test
++    # images to the backdoor target class, also in runs without a backdoor.
++    backdoor_baseline_probe: bool = False
++
++
++_REVISION_FIELD_DEFAULTS: dict[tuple[str, str], Any] = {
++    ("model", "pool_size"): 8,
++    ("dfl", "radius_anchor"): "max_honest",
++    ("dfl", "radius_floor_samples"): 0,
++    ("dfl", "attack_radius_anchor"): "",
++    ("dfl", "exclude_byzantine_messages"): False,
++    ("dfl", "balance_gamma"): 0.3,
++    ("dfl", "balance_kappa"): 1.0,
++    ("dfl", "balance_alpha"): 0.5,
++    ("dfl", "instrumentation"): "none",
++    ("eval", "backdoor_baseline_probe"): False,
++}
+ 
+ STRESS_BLOCK = "oracle_backdoor_stress"
++#: Blocks of the post-publication revision study start with this prefix.  They
++#: carry no publication-plan binding and are validated by their own tooling.
++REVISION_BLOCK_PREFIX = "revision_"
+ AUDIT_BLOCK = "privacy_audit"
+ AUDIT_POWER_BLOCK = "privacy_audit_power"
+ 
+@@ -231,7 +273,14 @@
+         return int(round(self.attack.fraction * self.data.n_clients))
+ 
+     def to_dict(self) -> dict[str, Any]:
+-        return dataclasses.asdict(self)
++        value = dataclasses.asdict(self)
++        # Revision-study fields are omitted while they hold their defaults, so
++        # every configuration written before they existed keeps its serialized
++        # identity and configuration hash.
++        for (section, key), default in _REVISION_FIELD_DEFAULTS.items():
++            if value[section].get(key) == default and type(value[section].get(key)) is type(default):
++                del value[section][key]
++        return value
+ 
+     def validate(self) -> None:
+         """Reject semantically impossible or publication-unsafe configs."""
+@@ -436,9 +485,18 @@
+         if self.eval.terminal_failure_policy not in {"fail", "stress_zero_utility_v1"}:
+             raise ValueError("unknown eval.terminal_failure_policy")
+         if self.eval.terminal_failure_policy == "stress_zero_utility_v1" and not (
+-            self.run.block == STRESS_BLOCK and self.run.mode == "dfl_sim"
+-        ):
+-            raise ValueError("stress_zero_utility_v1 is restricted to simulator stress cells")
++            (
++                self.run.block == STRESS_BLOCK
++                or self.run.block.startswith(REVISION_BLOCK_PREFIX)
++            )
++            and self.run.mode == "dfl_sim"
++        ):
++            raise ValueError(
++                "stress_zero_utility_v1 is restricted to simulator stress cells "
++                "and revision-study blocks"
++            )
++        if not isinstance(self.eval.backdoor_baseline_probe, bool):
++            raise ValueError("eval.backdoor_baseline_probe must be a boolean")
+ 
+     def _validate_publication_bindings(self) -> None:
+         from ..harness.dfl_plan import SCHEMA_VERSION, SCOPE_TIER_STATUS
+@@ -545,6 +603,9 @@
+             if self.run.mode == "dfl_emu" and self.dfl.gpu_concurrency <= 0:
+                 raise ValueError("publication emulation requires a calibrated GPU concurrency")
+ 
++    def _validate_revision_dfl(self) -> None:
++        _validate_revision_fields(self)
++
+     def _validate_dfl(self) -> None:
+         from ..attacks import attack_view, available_message_attacks
+ 
+@@ -560,6 +621,7 @@
+             "nna",
+             "csplus_rg",
+             "fixed_radius_clipping",
++            "balance",
+         }
+         if self.dfl.algorithm not in algorithms:
+             raise ValueError(f"unknown dfl.algorithm {self.dfl.algorithm!r}")
+@@ -593,13 +655,22 @@
+             or not 0 <= self.dfl.gpu_concurrency <= self.n
+         ):
+             raise ValueError("dfl.gpu_concurrency must lie in [0, n]")
+-        if self.dfl.threshold_rule not in {"fixed", "he_adaptive", "weighted_csplus"}:
++        if self.dfl.threshold_rule not in {
++            "fixed",
++            "he_adaptive",
++            "he_adaptive_self",
++            "weighted_csplus",
++        }:
+             raise ValueError(f"unknown dfl.threshold_rule {self.dfl.threshold_rule!r}")
+         if self.dfl.algorithm == "clipped_gossip" and self.dfl.threshold_rule not in {
+             "fixed",
+             "he_adaptive",
++            "he_adaptive_self",
+         }:
+-            raise ValueError("clipped_gossip threshold_rule must be fixed or he_adaptive")
++            raise ValueError(
++                "clipped_gossip threshold_rule must be fixed, he_adaptive, or he_adaptive_self"
++            )
++        self._validate_revision_dfl()
+         if self.dfl.algorithm == "csplus_rg" and self.dfl.threshold_rule != "weighted_csplus":
+             raise ValueError("csplus_rg threshold_rule must be weighted_csplus")
+         if self.dfl.missing_neighbor_policy != "self_weight":
+@@ -647,6 +718,63 @@
+             raise ValueError("privacy.noise_multiplier requires record_dp_sgd")
+ 
+ 
++def _validate_revision_fields(cfg: "ExperimentConfig") -> None:
++    """Validate the revision-study extensions (radius anchor, BALANCE, probes)."""
++
++    dfl = cfg.dfl
++    anchors = {"max_honest", "public_floor"}
++    if dfl.radius_anchor not in anchors:
++        raise ValueError(f"unknown dfl.radius_anchor {dfl.radius_anchor!r}")
++    if dfl.attack_radius_anchor not in anchors | {""}:
++        raise ValueError(f"unknown dfl.attack_radius_anchor {dfl.attack_radius_anchor!r}")
++    if (
++        isinstance(dfl.radius_floor_samples, bool)
++        or not isinstance(dfl.radius_floor_samples, int)
++        or dfl.radius_floor_samples < 0
++    ):
++        raise ValueError("dfl.radius_floor_samples must be a nonnegative integer")
++    uses_floor = "public_floor" in {dfl.radius_anchor, dfl.attack_radius_anchor} or (
++        dfl.instrumentation != "none"
++    )
++    if uses_floor:
++        if cfg.privacy.mechanism != "record_dp_sgd":
++            raise ValueError("a public-floor radius requires record_dp_sgd")
++        if dfl.radius_floor_samples < cfg.privacy.expected_batch_size:
++            raise ValueError(
++                "dfl.radius_floor_samples must be at least the expected batch size"
++            )
++        if cfg.data.min_samples_per_client < dfl.radius_floor_samples:
++            raise ValueError(
++                "the public admission floor must not exceed data.min_samples_per_client"
++            )
++    if not isinstance(dfl.exclude_byzantine_messages, bool):
++        raise ValueError("dfl.exclude_byzantine_messages must be a boolean")
++    for label, value in (
++        ("dfl.balance_gamma", dfl.balance_gamma),
++        ("dfl.balance_kappa", dfl.balance_kappa),
++    ):
++        if not math.isfinite(value) or value <= 0:
++            raise ValueError(f"{label} must be finite and positive")
++    if not math.isfinite(dfl.balance_alpha) or not 0.0 <= dfl.balance_alpha <= 1.0:
++        raise ValueError("dfl.balance_alpha must lie in [0, 1]")
++    if dfl.instrumentation not in {"none", "counterfactual_v1"}:
++        raise ValueError(f"unknown dfl.instrumentation {dfl.instrumentation!r}")
++    if cfg.run.mode != "dfl_sim" and (
++        dfl.instrumentation != "none"
++        or dfl.algorithm == "balance"
++        or dfl.threshold_rule == "he_adaptive_self"
++        or dfl.exclude_byzantine_messages
++        or "public_floor" in {dfl.radius_anchor, dfl.attack_radius_anchor}
++    ):
++        raise ValueError("the revision-study options are defined for dfl_sim only")
++    if (
++        isinstance(cfg.model.pool_size, bool)
++        or not isinstance(cfg.model.pool_size, int)
++        or cfg.model.pool_size not in {4, 8, 16, 32}
++    ):
++        raise ValueError("model.pool_size must be one of 4, 8, 16, 32")
++
++
+ def _convert(value: Any, typ: Any) -> Any:
+     """Recursively coerce ``value`` into the annotated type ``typ``."""
+     if is_dataclass(typ) and isinstance(value, dict):
+--- a/bydef/dfl/mixing.py
++++ b/bydef/dfl/mixing.py
+@@ -83,10 +83,17 @@
+     weights: Mapping[str, float]
+     byzantine_budget: int = 0
+     gossip_step: float = 1.0
++    #: Zero-based protocol round, or -1 when unknown.  Only rules whose
++    #: threshold depends on training progress (BALANCE) read it.
++    round_index: int = -1
+ 
+     def __post_init__(self) -> None:
+         if not isinstance(self.peer_id, str) or not self.peer_id:
+             raise ValueError("peer_id must be a non-empty string")
++        if isinstance(self.round_index, bool) or not isinstance(self.round_index, int):
++            raise ValueError("round_index must be an integer")
++        if self.round_index < -1:
++            raise ValueError("round_index must be -1 (unknown) or nonnegative")
+         candidate = _readonly_vector(self.self_candidate, field_name="self_candidate")
+         raw_neighbors = tuple(self.neighbors)
+         if any(not isinstance(peer, str) or not peer for peer in raw_neighbors):
+@@ -432,10 +439,20 @@
+ 
+     name = "clipped_gossip"
+ 
+-    def __init__(self, radius: float | None = None) -> None:
++    def __init__(self, radius: float | None = None, self_in_prefix: bool = False) -> None:
+         if radius is not None and (not math.isfinite(radius) or radius < 0):
+             raise ValueError("radius must be finite and non-negative")
++        if not isinstance(self_in_prefix, bool):
++            raise ValueError("self_in_prefix must be a boolean")
++        if radius is not None and self_in_prefix:
++            raise ValueError("self_in_prefix applies only to the adaptive radius")
+         self.radius = None if radius is None else float(radius)
++        # The paper's set S_i is constrained by sum_{j in S_i} W_ij <= 1 -
++        # delta_max.  Counting the recipient itself (distance zero, weight
++        # W_ii) in that mass leaves 1 - delta_max - W_ii for neighbors, so the
++        # honest prefix can exclude every Byzantine neighbor of a b-exposed
++        # peer.  This is the non-literal but non-degenerate reading.
++        self.self_in_prefix = bool(self_in_prefix)
+ 
+     def _radius(
+         self, context: NeighborContext
+@@ -460,8 +477,12 @@
+             return math.inf, "zero_byzantine_edge_weight", 0.0, float(sum(incident))
+         # NeighborContext validates a stochastic row.  The final arXiv-v2
+         # adaptive equation constrains S_i (a subset of neighbors) by
+-        # sum_{j in S_i} W_ij <= 1 - delta_max.  Do not subtract W_ii here.
++        # sum_{j in S_i} W_ij <= 1 - delta_max.  The literal reading does not
++        # subtract W_ii; the self-inclusive reading counts the recipient's own
++        # (zero-distance) weight in the prefix mass.
+         target = 1.0 - bad_weight
++        if self.self_in_prefix:
++            target -= context.weights[context.peer_id]
+         # The final paper's empirical radius is the square root of the weighted
+         # squared norms in the closest complete prefix.  Unlike the later CShe
+         # implementation below, it does not divide this sum by bad_weight.
+@@ -480,7 +501,11 @@
+             weighted_sq += weight * float(np.dot(difference, difference))
+         return (
+             math.sqrt(max(0.0, weighted_sq)),
+-            "he_v2_adaptive_complete_prefix",
++            (
++                "he_v2_adaptive_self_inclusive_prefix"
++                if self.self_in_prefix
++                else "he_v2_adaptive_complete_prefix"
++            ),
+             bad_weight,
+             cumulative,
+         )
+@@ -510,7 +535,11 @@
+                 "adaptive_target_edge_weight": (
+                     1.0 - bad_weight
+                     if source == "he_v2_adaptive_complete_prefix"
+-                    else None
++                    else (
++                        1.0 - bad_weight - context.weights[context.peer_id]
++                        if source == "he_v2_adaptive_self_inclusive_prefix"
++                        else None
++                    )
+                 ),
+                 "adaptive_retained_edge_weight": retained_weight,
+                 "adaptive_boundary_inclusive": True,
+@@ -713,6 +742,80 @@
+         )
+ 
+ 
++class BalanceRule(NeighborRule):
++    """BALANCE (Fang et al., ACM CCS 2024), adapted to this protocol.
++
++    Peer ``i`` accepts a received candidate ``y_j`` when
++    ``||y_i - y_j|| <= gamma * exp(-kappa * t / T) * ||y_i||`` (the paper's
++    Eq. 3 with lambda(t) = t/T) and sets
++    ``x_i = alpha * y_i + (1 - alpha) * mean(accepted)`` (Eq. 4), with accepted
++    candidates averaged uniformly.  The paper leaves the no-acceptance case
++    unspecified; this implementation keeps ``y_i``.  Mixing weights and the
++    gossip step are not used, as in the source rule.  The threshold reads only
++    the recipient's own candidate, so it is message-independent but scales
++    with the model norm rather than with the noise.
++    """
++
++    name = "balance"
++
++    def __init__(
++        self,
++        gamma: float = 0.3,
++        kappa: float = 1.0,
++        alpha: float = 0.5,
++        horizon: int = 1,
++    ) -> None:
++        for label, value in (("gamma", gamma), ("kappa", kappa)):
++            if not math.isfinite(value) or value <= 0:
++                raise ValueError(f"BALANCE {label} must be finite and positive")
++        if not math.isfinite(alpha) or not 0.0 <= alpha <= 1.0:
++            raise ValueError("BALANCE alpha must lie in [0, 1]")
++        if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon <= 0:
++            raise ValueError("BALANCE horizon must be a positive integer")
++        self.gamma = float(gamma)
++        self.kappa = float(kappa)
++        self.alpha = float(alpha)
++        self.horizon = int(horizon)
++
++    def mix(self, context: NeighborContext) -> NeighborMixResult:
++        if context.round_index < 0:
++            raise ValueError("BALANCE requires the protocol round index")
++        progress = context.round_index / self.horizon
++        own = np.asarray(context.self_candidate, dtype=np.float64)
++        threshold = (
++            self.gamma * math.exp(-self.kappa * progress) * float(np.linalg.norm(own))
++        )
++        accepted: list[str] = []
++        rejected: list[str] = []
++        total = np.zeros_like(own)
++        for message in context.messages:
++            candidate = np.asarray(message.candidate, dtype=np.float64)
++            if float(np.linalg.norm(own - candidate)) <= threshold:
++                accepted.append(message.sender)
++                total += candidate
++            else:
++                rejected.append(message.sender)
++        if accepted:
++            mixed = self.alpha * own + (1.0 - self.alpha) * (total / len(accepted))
++        else:
++            mixed = own
++        output = np.asarray(mixed, dtype=context.self_candidate.dtype)
++        return self._result(
++            context,
++            output,
++            used=accepted,
++            dropped=rejected,
++            metadata={
++                "threshold": threshold,
++                "accepted_neighbors": len(accepted),
++                "rejected_neighbors": len(rejected),
++                "balance_gamma": self.gamma,
++                "balance_kappa": self.kappa,
++                "balance_alpha": self.alpha,
++            },
++        )
++
++
+ def get_neighbor_rule(name: str, **kwargs: Any) -> NeighborRule:
+     """Construct a neighbor rule from the publication-facing algorithm name."""
+ 
+@@ -731,4 +834,6 @@
+         return NnaRule()
+     if normalized in {"csplus_rg", "cs+_rg"}:
+         return CsPlusRgRule()
++    if normalized == "balance":
++        return BalanceRule(**kwargs)
+     raise ValueError(f"unknown DFL neighbor rule '{name}'")
+--- a/bydef/dfl/network.py
++++ b/bydef/dfl/network.py
+@@ -14,6 +14,9 @@
+ 
+ AttackHook = Callable[[PeerMessage], PeerMessage | None]
+ DeliveryOrder = Callable[[tuple[PeerMessage, ...]], Sequence[PeerMessage]]
++#: Read-only observer called after every online peer previewed its update and
++#: before any commit.  It receives the previews keyed by peer id.
++BeforeCommit = Callable[[Mapping[str, object]], None]
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -120,6 +123,7 @@
+         online: set[str] | frozenset[str] | None = None,
+         attack_hook: AttackHook | None = None,
+         delivery_order: DeliveryOrder | None = None,
++        before_commit: BeforeCommit | None = None,
+     ) -> tuple[DflEvent, ...]:
+         """Execute atomic train, broadcast, delivery, and finalize phases."""
+ 
+@@ -248,6 +252,10 @@
+             for peer_id in self._node_order
+             if peer_id in online_ids
+         }
++        if before_commit is not None:
++            # Instrumentation only: the observer may preview counterfactual
++            # updates, but the committed results above are already fixed.
++            before_commit(results)
+         for peer_id, result in results.items():
+             self._peers[peer_id]._commit_finalize(result)
+             round_events.append(
+--- a/bydef/dfl/peer.py
++++ b/bydef/dfl/peer.py
+@@ -162,6 +162,20 @@
+             raise PeerStateError("peer has not trained in an active round")
+         return self._candidate_hash
+ 
++    @property
++    def current_candidate(self) -> np.ndarray:
++        """Read-only view of this round's released candidate (instrumentation)."""
++
++        if self._candidate is None:
++            raise PeerStateError("peer has not trained in an active round")
++        return self._candidate
++
++    @property
++    def received_senders(self) -> tuple[str, ...]:
++        """Senders staged in this round's inbox (instrumentation)."""
++
++        return tuple(sorted(self._inbox))
++
+     def train(self, round_index: int, local_step: LocalStep | None = None) -> str:
+         """Compute this round's local candidate and return its model hash."""
+ 
+@@ -276,20 +290,46 @@
+         self._commit_finalize(result)
+         return result
+ 
+-    def _preview_finalize(self) -> NeighborMixResult:
+-        """Compute a next model without committing it (network phase barrier)."""
++    def _preview_finalize(
++        self,
++        exclude_senders: frozenset[str] | set[str] = frozenset(),
++        substitute: Mapping[str, np.ndarray] | None = None,
++    ) -> NeighborMixResult:
++        """Compute a next model without committing it (network phase barrier).
++
++        Instrumentation-only counterfactuals: ``exclude_senders`` drops those
++        staged messages, so their weight returns to the self weight;
++        ``substitute`` replaces the payload staged from a sender by the given
++        vector.  Neither changes the inbox or the committed update.
++        """
+ 
+         if self._phase not in (PeerPhase.TRAINED, PeerPhase.RECEIVING):
+             raise PeerStateError("finalize is only valid after local training")
+         assert self._candidate is not None and self._active_round is not None
++        staged = []
++        for sender, message in self._inbox.items():
++            if sender in exclude_senders:
++                continue
++            if substitute is not None and sender in substitute:
++                message = PeerMessage(
++                    run=message.run,
++                    round=message.round,
++                    sender=message.sender,
++                    recipient=message.recipient,
++                    candidate=np.asarray(substitute[sender], dtype=self._candidate.dtype),
++                    base_hash=message.base_hash,
++                )
++            staged.append(message)
++        messages = staged
+         context = NeighborContext(
+             peer_id=self.peer_id,
+             self_candidate=self._candidate,
+-            messages=_ValidatedInbox(self._inbox.values()),
++            messages=_ValidatedInbox(tuple(messages)),
+             neighbors=self.neighbors,
+             weights=self.weights,
+             byzantine_budget=self.byzantine_budget,
+             gossip_step=self.gossip_step,
++            round_index=self._active_round,
+         )
+         result = self.rule.mix(context)
+         if result.candidate.shape != self._model.shape or result.candidate.dtype != self._model.dtype:
+--- a/bydef/harness/dfl_runner.py
++++ b/bydef/harness/dfl_runner.py
+@@ -17,6 +17,7 @@
+ from torch.utils.data import ConcatDataset, DataLoader, Subset
+ 
+ from ..attacks import MessageAttack, attack_view, get_message_attack
++from ..attacks.strategies import Backdoor
+ from ..clients import LocalTrainer
+ from ..config import ExperimentConfig, config_hash
+ from ..data import make_federated_data
+@@ -345,7 +346,19 @@
+         return get_neighbor_rule(name, radius=radius)
+     if name == "clipped_gossip":
+         radius = cfg.dfl.clipping_radius if cfg.dfl.threshold_rule == "fixed" else None
+-        return get_neighbor_rule(name, radius=radius)
++        return get_neighbor_rule(
++            name,
++            radius=radius,
++            self_in_prefix=cfg.dfl.threshold_rule == "he_adaptive_self",
++        )
++    if name == "balance":
++        return get_neighbor_rule(
++            name,
++            gamma=cfg.dfl.balance_gamma,
++            kappa=cfg.dfl.balance_kappa,
++            alpha=cfg.dfl.balance_alpha,
++            horizon=cfg.fed.rounds,
++        )
+     return get_neighbor_rule(name)
+ 
+ 
+@@ -516,6 +529,8 @@
+     reference_radius: float | None = None,
+     signing_identities: Mapping[str, Ed25519Identity] | None = None,
+     realized_influence: dict[str, float] | None = None,
++    exclude_byzantine: bool = False,
++    record_collusion_offsets: bool = False,
+ ):
+     node_index = {f"p{index}": index for index in range(topology.n)}
+     weight_matrix = topology.weights
+@@ -530,7 +545,15 @@
+         candidate_cache[peer_id] = peer.outbound(peer.neighbors[0]).candidate
+         return candidate_cache[peer_id]
+ 
+-    def hook(message: PeerMessage) -> PeerMessage:
++    def hook(message: PeerMessage) -> PeerMessage | None:
++        if (
++            exclude_byzantine
++            and message.sender in byzantine
++            and message.recipient not in byzantine
++        ):
++            # Oracle reference only: the honest recipient ignores the known
++            # Byzantine sender, so its weight stays on the self weight.
++            return None
+         outgoing = message
+         # Publication message attacks define what a Byzantine sender delivers
+         # to an honest recipient.  A colluder-to-colluder edge is still routed
+@@ -634,6 +657,25 @@
+             crafted = attack.craft_message(
+                 message.sender, message.recipient, message.candidate, info
+             )
++            if record_collusion_offsets:
++                # Distance between the colluder's round base and the honest
++                # recipient's candidate; the saturating-collusion alignment
++                # bound in Section V depends on it.  Instrumentation only.
++                offset_started_ns = time.perf_counter_ns()
++                # Read-only view: candidate() would sign an extra message and
++                # charge it to the protocol's signing time.
++                offset = np.asarray(
++                    peers[message.sender].model, dtype=np.float64
++                ) - np.asarray(
++                    peers[message.recipient].current_candidate, dtype=np.float64
++                )
++                counters["collusion_offset_max"] = max(
++                    float(counters.get("collusion_offset_max", 0.0)),
++                    float(np.linalg.norm(offset)),
++                )
++                counters["diagnostic_time_ns"] = counters.get("diagnostic_time_ns", 0) + (
++                    time.perf_counter_ns() - offset_started_ns
++                )
+             outgoing = PeerMessage(
+                 run=message.run,
+                 round=message.round,
+@@ -705,6 +747,209 @@
+         return outgoing
+ 
+     return hook
++
++
++def _effective_threshold(metadata: Mapping[str, object]) -> float | None:
++    """Return the clipping radius or acceptance threshold a rule reported."""
++
++    for key in ("radius", "threshold"):
++        value = metadata.get(key)
++        if isinstance(value, (int, float)) and not isinstance(value, bool):
++            return float(value)
++    return None
++
++
++def _counterfactual_observer(
++    *,
++    peers: Mapping[str, DflPeer],
++    honest: tuple[str, ...],
++    byzantine: set[str],
++    online: set[str],
++    byzantine_weight_by_honest: Mapping[str, float],
++    gossip_step: float,
++    clipping_radius: float | None,
++    noise_scale: float,
++    counters: dict[str, int | float],
++    record: dict[str, object],
++):
++    """Build the pre-commit observer that measures Byzantine displacement.
++
++    For every online honest peer it previews the update that would follow if
++    the staged Byzantine messages had never arrived (their weight returns to
++    the self weight) and compares it with the update actually committed.  It
++    records scalars only.  Section V predicts, for a common radius tau, that
++    the honest-only part leaves the honest average unchanged and that the
++    Byzantine part moves it by at most gamma*tau*mean(beta).
++    """
++
++    honest_count = len(honest)
++
++    def observe(results: Mapping[str, object]) -> None:
++        started_ns = time.perf_counter_ns()
++        online_honest = [peer for peer in honest if peer in results]
++        if not online_honest:
++            counters["diagnostic_time_ns"] = counters.get("diagnostic_time_ns", 0) + (
++                time.perf_counter_ns() - started_ns
++            )
++            return
++        dimension = int(np.asarray(results[online_honest[0]].candidate).size)
++        byzantine_sum = np.zeros(dimension, dtype=np.float64)
++        honest_sum = np.zeros(dimension, dtype=np.float64)
++        protocol_sum = np.zeros(dimension, dtype=np.float64)
++        total_sum = np.zeros(dimension, dtype=np.float64)
++        displacement: dict[str, float] = {}
++        protocol_displacement: dict[str, float] = {}
++        bound_ratios: list[float] = []
++        thresholds: list[float] = []
++        mass = 0.0
++        after: dict[str, np.ndarray] = {}
++        for peer_id in online_honest:
++            peer = peers[peer_id]
++            candidate = np.asarray(peer.current_candidate, dtype=np.float64)
++            actual = np.asarray(results[peer_id].candidate, dtype=np.float64)
++            senders = set(peer.received_senders) & byzantine
++            if senders:
++                # Omission baseline: Byzantine messages never arrive.  Exact
++                # for rules that read only differences (Section V identities).
++                counterfactual = np.asarray(
++                    peer._preview_finalize(exclude_senders=frozenset(senders)).candidate,
++                    dtype=np.float64,
++                )
++                # Protocol baseline: the same peers send the candidates they
++                # trained this round.  Comparable across rules, including
++                # those that rank neighbors by distance.
++                protocol = np.asarray(
++                    peer._preview_finalize(
++                        substitute={
++                            sender: peers[sender].current_candidate for sender in senders
++                        }
++                    ).candidate,
++                    dtype=np.float64,
++                )
++            else:
++                counterfactual = actual
++                protocol = actual
++            delta = actual - counterfactual
++            byzantine_sum += delta
++            honest_sum += counterfactual - candidate
++            protocol_delta = actual - protocol
++            protocol_sum += protocol_delta
++            total_sum += actual - candidate
++            protocol_displacement[peer_id] = float(np.linalg.norm(protocol_delta))
++            norm = float(np.linalg.norm(delta))
++            displacement[peer_id] = norm
++            beta = float(byzantine_weight_by_honest.get(peer_id, 0.0))
++            mass += beta
++            if clipping_radius is not None and beta > 0:
++                bound_ratios.append(norm / (gossip_step * clipping_radius * beta))
++            threshold = _effective_threshold(results[peer_id].metadata)
++            if threshold is not None:
++                thresholds.append(threshold)
++            after[peer_id] = actual
++        for peer_id in honest:
++            if peer_id not in after:
++                after[peer_id] = np.asarray(peers[peer_id].model, dtype=np.float64)
++        stacked = np.stack([after[peer] for peer in honest], axis=0)
++        dispersion = float(
++            np.sqrt(np.mean(np.sum(np.square(stacked - stacked.mean(axis=0)), axis=1)))
++        )
++        drift = float(np.linalg.norm(byzantine_sum)) / honest_count
++        record.update(
++            {
++                "noise_scale": noise_scale,
++                "online_honest": len(online_honest),
++                "byzantine_displacement_max": max(displacement.values()),
++                "byzantine_displacement_mean": float(np.mean(list(displacement.values()))),
++                "honest_average_byzantine_drift": drift,
++                "honest_average_self_drift": float(np.linalg.norm(honest_sum))
++                / honest_count,
++                "protocol_displacement_max": max(protocol_displacement.values()),
++                "protocol_displacement_mean": float(
++                    np.mean(list(protocol_displacement.values()))
++                ),
++                "protocol_average_drift": float(np.linalg.norm(protocol_sum))
++                / honest_count,
++                # Total mixing-step shift of the honest average (no
++                # counterfactual): sum over online honest peers of x_i^+ - y_i.
++                "honest_average_shift": float(np.linalg.norm(total_sum)) / honest_count,
++                "mean_byzantine_weight": mass / honest_count,
++                "honest_dispersion": dispersion,
++                "effective_threshold_mean": (
++                    float(np.mean(thresholds)) if thresholds else None
++                ),
++                "effective_threshold_min": (
++                    float(np.min(thresholds)) if thresholds else None
++                ),
++                "effective_threshold_below_tenth_noise_scale": (
++                    float(np.mean([value < 0.1 * noise_scale for value in thresholds]))
++                    if thresholds
++                    else None
++                ),
++            }
++        )
++        if clipping_radius is not None:
++            budget = gossip_step * clipping_radius * mass / honest_count
++            record["peer_bound_ratio_max"] = max(bound_ratios) if bound_ratios else 0.0
++            record["drift_budget"] = budget
++            record["drift_budget_ratio"] = drift / budget if budget > 0 else 0.0
++        counters["diagnostic_time_ns"] = counters.get("diagnostic_time_ns", 0) + (
++            time.perf_counter_ns() - started_ns
++        )
++
++    return observe
++
++
++def _instrumentation_summary(
++    rows: list[Mapping[str, object]],
++    *,
++    noise_scale: float,
++    reference_radius: float | None,
++) -> dict[str, object]:
++    """Aggregate per-round instrumentation scalars into run-level values."""
++
++    def values(key: str) -> list[float]:
++        return [
++            float(row[key])
++            for row in rows
++            if isinstance(row.get(key), (int, float)) and not isinstance(row.get(key), bool)
++        ]
++
++    summary: dict[str, object] = {
++        "schema": "bydef.dfl.revision-instrumentation.v1",
++        "rounds": len(rows),
++        "noise_scale": noise_scale,
++        "reference_radius": reference_radius,
++    }
++    for key in (
++        "byzantine_displacement_max",
++        "byzantine_displacement_mean",
++        "protocol_displacement_max",
++        "protocol_displacement_mean",
++        "protocol_average_drift",
++        "honest_average_shift",
++        "honest_average_byzantine_drift",
++        "honest_average_self_drift",
++        "honest_dispersion",
++        "effective_threshold_mean",
++        "effective_threshold_min",
++        "effective_threshold_below_tenth_noise_scale",
++        "peer_bound_ratio_max",
++        "drift_budget",
++        "drift_budget_ratio",
++        "collusion_offset_max",
++        "mean_byzantine_weight",
++    ):
++        series = values(key)
++        if series:
++            summary[f"{key}_mean"] = float(np.mean(series))
++            summary[f"{key}_max"] = float(np.max(series))
++            summary[f"{key}_last"] = float(series[-1])
++    drifts = values("honest_average_byzantine_drift")
++    summary["cumulative_drift_bound_ratio"] = None
++    budgets = values("drift_budget")
++    if budgets and drifts and sum(budgets) > 0:
++        summary["cumulative_drift_bound_ratio"] = float(sum(drifts) / sum(budgets))
++    return summary
+ 
+ 
+ def _online_directed_edge_count(topology: Topology, online: set[str]) -> int:
+@@ -1410,7 +1655,9 @@
+     )
+     seed_everything(seeds["model_init"], deterministic=cfg.run.deterministic)
+     template_device = device if cfg.run.mode == "dfl_sim" else "cpu"
+-    model = build_model(cfg.model.name, fed_data.meta).to(template_device)
++    model = build_model(
++        cfg.model.name, fed_data.meta, pool_size=cfg.model.pool_size
++    ).to(template_device)
+     initial = flatten_params(model).detach().cpu().numpy().astype(np.float32, copy=True)
+     dimension = num_params(model)
+ 
+@@ -1432,6 +1679,9 @@
+     independent_privacy_epsilon_upper: float | None = None
+     clipping_radius = cfg.dfl.clipping_radius
+     radius_noise_multiplier: float | None = None
++    attack_noise_multiplier: float | None = None
++    honest_max_noise_multiplier: float | None = None
++    public_noise_multiplier: float | None = None
+     reference_radius: float | None = None
+     accounting_horizon_steps = (
+         cfg.privacy.accounting_horizon_steps or cfg.fed.rounds
+@@ -1476,7 +1726,40 @@
+                 "configured privacy schedule exceeds target epsilon: "
+                 f"{certified_epsilon_upper:.6f} > {cfg.privacy.target_epsilon:.6f}"
+             )
+-        radius_noise_multiplier = max(noise_multipliers.values())
++        honest_max_noise_multiplier = max(noise_multipliers.values())
++        attack_anchor = cfg.dfl.attack_radius_anchor or cfg.dfl.radius_anchor
++        if "public_floor" in {cfg.dfl.radius_anchor, attack_anchor} or (
++            cfg.dfl.instrumentation != "none"
++        ):
++            # The public admission floor bounds every peer's sampling rate,
++            # so the accountant's multiplier at that rate bounds every honest
++            # multiplier without knowing which peers are honest (sigma_cal is
++            # nondecreasing in q).  Fail closed if the bound does not hold.
++            floor_rate = float(cfg.privacy.expected_batch_size) / float(
++                cfg.dfl.radius_floor_samples
++            )
++            if any(rate > floor_rate * (1 + 1e-12) for rate in private_sample_rates.values()):
++                raise ValueError("an honest sampling rate exceeds the public admission floor")
++            public_noise_multiplier = calibrate_noise_multiplier(
++                sample_rates=[floor_rate],
++                steps=accounting_horizon_steps,
++                target_epsilon=cfg.privacy.target_epsilon,
++                target_delta=cfg.privacy.target_delta,
++            )
++            if honest_max_noise_multiplier > public_noise_multiplier * (1 + 1e-9):
++                raise ValueError(
++                    "an honest noise multiplier exceeds the public-floor multiplier"
++                )
++        radius_noise_multiplier = (
++            public_noise_multiplier
++            if cfg.dfl.radius_anchor == "public_floor"
++            else honest_max_noise_multiplier
++        )
++        attack_noise_multiplier = (
++            public_noise_multiplier
++            if attack_anchor == "public_floor"
++            else honest_max_noise_multiplier
++        )
+     elif cfg.dfl.algorithm == "fixed_radius_clipping" or _needs_reference_radius(cfg):
+         # A non-private run that clips, or that faces a radius-aware
+         # adversary, still resolves the sigma its epsilon-matched counterpart
+@@ -1494,20 +1777,40 @@
+             target_epsilon=cfg.privacy.target_epsilon,
+             target_delta=cfg.privacy.target_delta,
+         )
++        attack_noise_multiplier = radius_noise_multiplier
+     if radius_noise_multiplier is not None:
+         # The reference radius is a public function of published privacy
+         # parameters.  It is supplied to the adversary in every arm; only a
+-        # clipping rule also uses it as its mixing threshold.
++        # clipping rule also uses its own radius as its mixing threshold.
+         reference_radius = bydef_radius(
+             kappa=cfg.dfl.clipping_kappa,
+             eta=cfg.fed.lr,
+             max_grad_norm=cfg.privacy.max_grad_norm,
+-            noise_multiplier=radius_noise_multiplier,
++            noise_multiplier=attack_noise_multiplier,
+             dimension=dimension,
+             expected_batch_size=cfg.privacy.expected_batch_size,
+         )
+         if cfg.dfl.algorithm == "fixed_radius_clipping":
+-            clipping_radius = reference_radius
++            clipping_radius = bydef_radius(
++                kappa=cfg.dfl.clipping_kappa,
++                eta=cfg.fed.lr,
++                max_grad_norm=cfg.privacy.max_grad_norm,
++                noise_multiplier=radius_noise_multiplier,
++                dimension=dimension,
++                expected_batch_size=cfg.privacy.expected_batch_size,
++            )
++    public_noise_scale = (
++        None
++        if public_noise_multiplier is None
++        else bydef_radius(
++            kappa=1.0,
++            eta=cfg.fed.lr,
++            max_grad_norm=cfg.privacy.max_grad_norm,
++            noise_multiplier=public_noise_multiplier,
++            dimension=dimension,
++            expected_batch_size=cfg.privacy.expected_batch_size,
++        )
++    )
+ 
+     trainer = None
+     private_trainer = None
+@@ -1548,6 +1851,9 @@
+     weights = topology.weights
+     rule = _make_rule(cfg, radius_override=clipping_radius)
+     gossip_step = cfg.dfl.gossip_lr if cfg.dfl.gossip_lr > 0 else 1.0
++    instrumented = cfg.dfl.instrumentation == "counterfactual_v1"
++    if instrumented and public_noise_scale is None:
++        raise ValueError("counterfactual instrumentation requires the public noise scale")
+     byzantine_weight_by_honest = {
+         peer: float(
+             sum(
+@@ -1794,6 +2100,14 @@
+             ),
+             "kappa": cfg.dfl.clipping_kappa,
+             "noise_multiplier": radius_noise_multiplier,
++            "radius_anchor": cfg.dfl.radius_anchor,
++            "attack_radius_anchor": cfg.dfl.attack_radius_anchor or cfg.dfl.radius_anchor,
++            "attack_noise_multiplier": attack_noise_multiplier,
++            "attack_reference_radius": reference_radius,
++            "public_floor_samples": cfg.dfl.radius_floor_samples or None,
++            "public_noise_multiplier": public_noise_multiplier,
++            "public_noise_scale": public_noise_scale,
++            "honest_max_noise_multiplier": honest_max_noise_multiplier,
+             "privacy_anchor": (
+                 "observed_private_noise"
+                 if privacy_enabled and cfg.dfl.algorithm == "fixed_radius_clipping"
+@@ -2037,6 +2351,31 @@
+                 reference_radius=reference_radius,
+                 signing_identities=identities,
+                 realized_influence=round_realized_influence,
++                exclude_byzantine=cfg.dfl.exclude_byzantine_messages,
++                record_collusion_offsets=(
++                    instrumented and cfg.attack.name == "radius_saturating_collusion"
++                ),
++            )
++            round_instrumentation: dict[str, object] = {}
++            before_commit = (
++                _counterfactual_observer(
++                    peers=peers,
++                    honest=honest,
++                    byzantine=byzantine,
++                    online=online,
++                    byzantine_weight_by_honest=byzantine_weight_by_honest,
++                    gossip_step=gossip_step,
++                    clipping_radius=(
++                        clipping_radius
++                        if cfg.dfl.algorithm == "fixed_radius_clipping"
++                        else None
++                    ),
++                    noise_scale=float(public_noise_scale),
++                    counters=counters,
++                    record=round_instrumentation,
++                )
++                if instrumented
++                else None
+             )
+             tick_ns = _phase_start_ns(device)
+             round_failure: Exception | None = None
+@@ -2046,6 +2385,7 @@
+                     local_steps=local_steps,
+                     online=online,
+                     attack_hook=hook,
++                    before_commit=before_commit,
+                 )
+             except Exception as exc:
+                 terminal_failure = _terminal_numeric_failure(
+@@ -2134,6 +2474,12 @@
+                 history.append(record)
+                 break
+             completed_rounds = round_index + 1
++            if instrumented:
++                if "collusion_offset_max" in counters:
++                    round_instrumentation["collusion_offset_max"] = float(
++                        counters["collusion_offset_max"]
++                    )
++                record["revision_instrumentation"] = dict(round_instrumentation)
+             if cfg.dfl.algorithm == "fixed_radius_clipping":
+                 record["clipping_diagnostics"] = {
+                     key: counters.get(key, 0)
+@@ -2444,6 +2790,16 @@
+                 peer.verification_time_ns for peer in peers.values()
+             ),
+         }
++        if instrumented:
++            final["revision_instrumentation"] = _instrumentation_summary(
++                [
++                    row["revision_instrumentation"]
++                    for row in history
++                    if "revision_instrumentation" in row
++                ],
++                noise_scale=float(public_noise_scale),
++                reference_radius=reference_radius,
++            )
+         if terminal_failure is not None:
+             final["terminal_failure"] = terminal_failure
+         if private_trainer is not None:
+@@ -2529,6 +2885,51 @@
+             final_probe_time_ns = _phase_elapsed_ns(final_probe_tick_ns, device)
+             final_probe_time = final_probe_time_ns / 1_000_000_000
+ 
++        if (
++            terminal_failure is None
++            and cfg.eval.backdoor_baseline_probe
++            and not (attack is not None and attack.name == "backdoor")
++        ):
++            # Rate at which honest models send triggered non-target test
++            # images to the backdoor target in a run without a backdoor: the
++            # baseline against which a backdoor's success is read.
++            baseline_tick_ns = _phase_start_ns(device)
++            probe_attack = Backdoor(
++                params={"poison_frac": 0.5, "target": 0, "trigger": 4},
++                num_classes=fed_data.meta.num_classes,
++            )
++            unique_hashes = []
++            unique_models = []
++            for peer_id in honest:
++                model_hash = peers[peer_id].model_hash
++                if model_hash not in unique_hashes:
++                    unique_hashes.append(model_hash)
++                    unique_models.append(np.array(peers[peer_id].model, copy=True))
++            counts, used_probe_chunk = backdoor_parameter_vector_counts(
++                model,
++                unique_models,
++                test_loader,
++                probe_attack,
++                device,
++                backend=cfg.eval.peer_evaluator_backend,
++                peer_chunk_size=resolved_evaluator_chunk,
++                oom_policy=cfg.eval.peer_evaluator_oom_policy,
++            )
++            resolved_evaluator_chunk = _updated_evaluator_capacity(
++                resolved_evaluator_chunk,
++                used_probe_chunk,
++                len(unique_models),
++            )
++            counts_by_hash = dict(zip(unique_hashes, counts, strict=True))
++            hits = sum(counts_by_hash[peers[peer].model_hash][0] for peer in honest)
++            trials = sum(counts_by_hash[peers[peer].model_hash][1] for peer in honest)
++            final["backdoor_baseline_rate"] = float(hits / trials) if trials else None
++            final["backdoor_baseline_definition"] = (
++                "pooled_honest_peer_non_target_triggered_predictions_without_backdoor"
++            )
++            final_probe_time_ns += _phase_elapsed_ns(baseline_tick_ns, device)
++            final_probe_time = final_probe_time_ns / 1_000_000_000
++
+         total_time_ns = _phase_elapsed_ns(run_started_ns, device)
+         total_time = total_time_ns / 1_000_000_000
+         final["final_probe_time_seconds"] = final_probe_time
+--- a/bydef/models/cnn.py
++++ b/bydef/models/cnn.py
+@@ -95,10 +95,10 @@
+     model capacity.
+     """
+ 
+-    def __init__(self, in_channels: int = 3, num_classes: int = 10):
++    def __init__(self, in_channels: int = 3, num_classes: int = 10, pool_size: int = 8):
+         super().__init__()
+-        self.pool = nn.AdaptiveAvgPool2d((8, 8))
+-        self.classifier = nn.Linear(in_channels * 8 * 8, num_classes)
++        self.pool = nn.AdaptiveAvgPool2d((pool_size, pool_size))
++        self.classifier = nn.Linear(in_channels * pool_size * pool_size, num_classes)
+ 
+     def forward(self, x):
+         return self.classifier(self.pool(x).flatten(1))
+--- a/bydef/models/registry.py
++++ b/bydef/models/registry.py
+@@ -6,8 +6,12 @@
+ from .cnn import CifarCNN, DpConvNet, DpLinearNet, SmallCNN
+ 
+ 
+-def build_model(name: str, meta: DatasetMeta) -> nn.Module:
+-    """Construct a model.  ``name='auto'`` picks a sensible default per dataset."""
++def build_model(name: str, meta: DatasetMeta, *, pool_size: int = 8) -> nn.Module:
++    """Construct a model.  ``name='auto'`` picks a sensible default per dataset.
++
++    ``pool_size`` applies to ``dp_linear`` only: the side of its fixed,
++    data-independent average-pooling grid.
++    """
+     name = (name or "auto").lower()
+     if name == "auto":
+         name = "cifar_cnn" if meta.in_channels == 3 else "small_cnn"
+@@ -18,5 +22,9 @@
+     if name == "dp_cnn":
+         return DpConvNet(in_channels=meta.in_channels, num_classes=meta.num_classes)
+     if name == "dp_linear":
+-        return DpLinearNet(in_channels=meta.in_channels, num_classes=meta.num_classes)
++        return DpLinearNet(
++            in_channels=meta.in_channels,
++            num_classes=meta.num_classes,
++            pool_size=pool_size,
++        )
+     raise ValueError(f"Unknown model '{name}'")

@@ -1,0 +1,158 @@
+{
+  "claim_source": false,
+  "development_gpu_seconds": 379.21777105499996,
+  "evaluation_split": "fixed_stratified_development_10_percent",
+  "kappa_policy": {
+    "rationale": "the clipping ball is fixed at exactly one expected honest per-step noise magnitude; it is a design constant, not a tuned hyperparameter, and the kappa_frontier block measures the consequences of other choices",
+    "selected_from_outcomes": false,
+    "value": 1.0
+  },
+  "schema": "bydef.dfl.development-selection.v4",
+  "selected": {
+    "learning_rate": 1.0,
+    "max_grad_norm": 1.0
+  },
+  "source_tree": {
+    "file_count": 91,
+    "git_dirty": false,
+    "sha256": "eecdd8b5131fbf3cceeb9ec3da1574586f2720e365548ed7252b5fdbce8c404a"
+  },
+  "stage_a": {
+    "candidates": [
+      {
+        "learning_rate": 0.25,
+        "max_grad_norm": 0.5,
+        "mean_validation_auc": 0.2864196875
+      },
+      {
+        "learning_rate": 0.5,
+        "max_grad_norm": 0.5,
+        "mean_validation_auc": 0.30173828125
+      },
+      {
+        "learning_rate": 1.0,
+        "max_grad_norm": 0.5,
+        "mean_validation_auc": 0.30758109375
+      },
+      {
+        "learning_rate": 0.25,
+        "max_grad_norm": 1.0,
+        "mean_validation_auc": 0.30008093750000003
+      },
+      {
+        "learning_rate": 0.5,
+        "max_grad_norm": 1.0,
+        "mean_validation_auc": 0.31508843749999993
+      },
+      {
+        "learning_rate": 1.0,
+        "max_grad_norm": 1.0,
+        "mean_validation_auc": 0.32079546875000003
+      }
+    ],
+    "runs": [
+      {
+        "gpu_time_s": 45.923036249,
+        "learning_rate": 0.25,
+        "manifest_sha256": "6f9f9265e4aef094ba46c9417bd2037d777b5057e7eaa2ac9322a31f58bfaf60",
+        "max_grad_norm": 0.5,
+        "seed": 0,
+        "validation_auc": 0.286833125
+      },
+      {
+        "gpu_time_s": 47.043480804,
+        "learning_rate": 0.25,
+        "manifest_sha256": "8a90a2504a1027644d0d63f04162c98bcf878c7c56ef200b8fff3b83df0c0b20",
+        "max_grad_norm": 0.5,
+        "seed": 1,
+        "validation_auc": 0.28600625
+      },
+      {
+        "gpu_time_s": 28.283752851,
+        "learning_rate": 0.5,
+        "manifest_sha256": "dee5f09ccdabcb36c7d7ebd673f1adf41bc7f669bf07967bc7ae20930260238a",
+        "max_grad_norm": 0.5,
+        "seed": 0,
+        "validation_auc": 0.3034375
+      },
+      {
+        "gpu_time_s": 29.060628335,
+        "learning_rate": 0.5,
+        "manifest_sha256": "444c6c954a17fca5f2dc88026d7e7485d1370d8d71478e3d556d18ce7a736d58",
+        "max_grad_norm": 0.5,
+        "seed": 1,
+        "validation_auc": 0.30003906249999995
+      },
+      {
+        "gpu_time_s": 28.104086696,
+        "learning_rate": 1.0,
+        "manifest_sha256": "b0122cc8148743730f080226ad153f1389c7446732b7bdb745ba06938ea134cf",
+        "max_grad_norm": 0.5,
+        "seed": 0,
+        "validation_auc": 0.30759156249999997
+      },
+      {
+        "gpu_time_s": 28.863034098,
+        "learning_rate": 1.0,
+        "manifest_sha256": "54da2cc341861f2e8a3743a50d07523fb49558cd19add302ea17bc24de5ceecc",
+        "max_grad_norm": 0.5,
+        "seed": 1,
+        "validation_auc": 0.307570625
+      },
+      {
+        "gpu_time_s": 27.977836095,
+        "learning_rate": 0.25,
+        "manifest_sha256": "c11fc214cf50b4dcd1da5fbb0b7077ac5718986de90a7818d7cfd2c5c3390eca",
+        "max_grad_norm": 1.0,
+        "seed": 0,
+        "validation_auc": 0.30034031250000004
+      },
+      {
+        "gpu_time_s": 29.160297218,
+        "learning_rate": 0.25,
+        "manifest_sha256": "e4073de18dde033d9dfb9e3760dfba429e38e0282b74d503f23f202c820f35e9",
+        "max_grad_norm": 1.0,
+        "seed": 1,
+        "validation_auc": 0.2998215625
+      },
+      {
+        "gpu_time_s": 27.881220373,
+        "learning_rate": 0.5,
+        "manifest_sha256": "165d213c05de92d8e3be8527e48214101ca457c862d03a81609668e94dc1b48d",
+        "max_grad_norm": 1.0,
+        "seed": 0,
+        "validation_auc": 0.3160059375
+      },
+      {
+        "gpu_time_s": 29.891672314,
+        "learning_rate": 0.5,
+        "manifest_sha256": "3b7f6bda8ac5b1f2f55cc55fbdd889a1a2e5677a8797d3c9d96559bd92aa4c0e",
+        "max_grad_norm": 1.0,
+        "seed": 1,
+        "validation_auc": 0.3141709374999999
+      },
+      {
+        "gpu_time_s": 28.283273783,
+        "learning_rate": 1.0,
+        "manifest_sha256": "51b3c8a38263b75b1b459a0231fcc39c9dfccf38d9434a40f9ed2d11e2262ccf",
+        "max_grad_norm": 1.0,
+        "seed": 0,
+        "validation_auc": 0.32178375000000004
+      },
+      {
+        "gpu_time_s": 28.745452239,
+        "learning_rate": 1.0,
+        "manifest_sha256": "4bb2afcde584aefc7a075e5f42184b7165c583f81932ba373243146c975d03b5",
+        "max_grad_norm": 1.0,
+        "seed": 1,
+        "validation_auc": 0.31980718750000003
+      }
+    ],
+    "selected": {
+      "learning_rate": 1.0,
+      "max_grad_norm": 1.0,
+      "mean_validation_auc": 0.32079546875000003
+    }
+  },
+  "status": "complete"
+}

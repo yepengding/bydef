@@ -1,0 +1,366 @@
+{
+  "comparison": {
+    "effective_files": {
+      "bydef/__init__.py": {
+        "distributed_sha256": "7daa12fc780a824f9ebc58ab73f9e3c649151bd48449d454f383ac3ae1cf8789",
+        "git_blob": "a6c094a2d09e281462d1bf31f768625109244028"
+      },
+      "bydef/attacks/__init__.py": {
+        "distributed_sha256": "e5432ff2a3fd4df215c437835e83dae416b44a0189db31aa413d4d77342bd964",
+        "git_blob": "befdf417ee4c8206eb05b810d6c701e1572ffe77"
+      },
+      "bydef/attacks/strategies.py": {
+        "distributed_sha256": "2ee86d72bd83d894301af1729cb63794cef51029badc23bfc03a5545af6076b7",
+        "git_blob": "135a79c6f443ca348d03290724ba1b91e8ae47e7"
+      },
+      "bydef/clients/__init__.py": {
+        "distributed_sha256": "2d65189c94f0819f95772ad1cac0f4e97b7ab043a8a7cec80e23d552b46752c5",
+        "git_blob": "d9f1888acff9f354fb9d9b5e980e43c655eb7afd"
+      },
+      "bydef/clients/trainer.py": {
+        "distributed_sha256": "bed76b65f16d91254d09022a9d774533cb3e18f373b7cd2a2264751132fa5812",
+        "git_blob": "3a0d5c553c84b78fae98d19db0b44323aea59f3c"
+      },
+      "bydef/config/__init__.py": {
+        "distributed_sha256": "2c6adcd2acb4fa48668e1bd2a06aa5600f499d0cf00d30401a3625fa2dbc857d",
+        "git_blob": "10bec71eea495ab230332d9061eae323dddb7c60"
+      },
+      "bydef/config/loader.py": {
+        "distributed_sha256": "78e91d7c4d92f80ca5d0c02bbb3b7c455dde95053f8eb43644c16eeceffac584",
+        "git_blob": "95fed98a8a5c6c81f5ef16e1067e9f500abec56b"
+      },
+      "bydef/config/schema.py": {
+        "distributed_sha256": "f113c7e65f3689ea6623f83d670f34a5fbd38c10bc6f81c99c202b625602ae32",
+        "git_blob": "5c367253a7b6037b8e8b906eb17a9c024d68b214"
+      },
+      "bydef/data/__init__.py": {
+        "distributed_sha256": "a2aff5d973021d08bdbc4454fbc024e5482daf89c4e3a5b0ecdcedf80a3cbc55",
+        "git_blob": "7a34a64e5dfafec84f61033c24d33a0867421419"
+      },
+      "bydef/data/datasets.py": {
+        "distributed_sha256": "7d2e7bd03fcabf36d1d54404e454d03d3903fe14c7c8bf79685797c54efca673",
+        "git_blob": "47846f32b7a0a7b33dfe927a9dae7fa9de07e30d"
+      },
+      "bydef/data/femnist.py": {
+        "distributed_sha256": "a38e73cd7194bb3a80c90f18237059a50b0607f71400e1c17783a9a5837f4bac",
+        "git_blob": "7f30af06c0cc351be78c688925b317d3d03a1102"
+      },
+      "bydef/data/loaders.py": {
+        "distributed_sha256": "d96f471846013b8f7b717ee5a8dc880bad1ac8fbe7368c46d20ff00fa6ac4cf9",
+        "git_blob": "717e5a1c95696e25837b2bb4d997f43306a44ae3"
+      },
+      "bydef/data/partition.py": {
+        "distributed_sha256": "e16014dfa2079218c88113cd0844ad133760f250501f0d448b176fca1fa7e86d",
+        "git_blob": "a9d6b9d4f24b1c1658897964d407741fc0390732"
+      },
+      "bydef/dfl/__init__.py": {
+        "distributed_sha256": "427105cea6cc9123459b33a5e4bc4db5427d38256baeaf2a8960242bb507fc02",
+        "git_blob": "c2fd50572e79d7685dd430f8fcd633cfb9c1c717"
+      },
+      "bydef/dfl/auth.py": {
+        "distributed_sha256": "b1bf0138b4c26e20acc19c1944b88f1a701d1179b9e52fe6f5bbc5f56a3af6dc",
+        "git_blob": "c500e0f052fdf67a9a74656e3edf932647bff986"
+      },
+      "bydef/dfl/bydef.py": {
+        "distributed_sha256": "5757c26d549401362dcd20c12240939c00b53585bc8ebdea8a7111dab24b3d4c",
+        "git_blob": "776080efa99c312ba194c98e29205c00c630c4e0"
+      },
+      "bydef/dfl/messages.py": {
+        "distributed_sha256": "a58c94f5a4986d31a0b49e9f249c6a6876e6e0d191f6366a41bee53887c40c75",
+        "git_blob": "51991fa969e73eb29da47a167b7c890bc43d9cff"
+      },
+      "bydef/dfl/mixing.py": {
+        "distributed_sha256": "01ad6ef337ecb2a48891f1020dc2d58288f3b01a327dfa8629b36779c598a561",
+        "git_blob": "d09927df267d74045d3217887123bf81f677cbd1"
+      },
+      "bydef/dfl/network.py": {
+        "distributed_sha256": "314caed5b1765079bbc3a59bf3d9e2c208c85b57dff2e0df286165d26fb4c41c",
+        "git_blob": "750ca67fa82c483d921dfbdb201aca4dc7a0bc26"
+      },
+      "bydef/dfl/peer.py": {
+        "distributed_sha256": "5051ef05a89d478b11c5fbabeac56eb2be5ff1c9bd35c1e6d25e356b847093be",
+        "git_blob": "b949795a3062e8a9faeaf074fdd346880d0d0425"
+      },
+      "bydef/env.py": {
+        "distributed_sha256": "5fe29ca017dac7a0d8d533af270b6c1a11f1e3d38b2d4a4824819309f90360d2",
+        "git_blob": "e8ea78cddcd9e4db830f944fb123ceccc78758ae"
+      },
+      "bydef/harness/__init__.py": {
+        "distributed_sha256": "ed7abb7df7a7b8aae32a21de109f905b8dab905852c3d92ff0599b47a77752d5",
+        "git_blob": "05612074afb5098e127be416fd679ab3b878a831"
+      },
+      "bydef/harness/dfl_calibration.py": {
+        "distributed_sha256": "2eb40372f64e1a6bf5f2ac342840fb371ee1ea9347004ba5b33f5ec28a6af1b7",
+        "git_blob": "67313ec85eb6c5b7e870a7e1ce9fcfb8a6a1e6bb"
+      },
+      "bydef/harness/dfl_churn.py": {
+        "distributed_sha256": "04f59f49263ea7238f4cb271345cd780e7c643a4f7c17a6ce452562e447b3db8",
+        "git_blob": "00b5ceddd8e1e0b1571dd3303c0168990dd5d88b"
+      },
+      "bydef/harness/dfl_evaluate.py": {
+        "distributed_sha256": "dd1a7e16d21b4a1608ea8e7caea04413af48292c9f2300e95968eb5f129af18d",
+        "git_blob": "e8bbfa2c9ae926c2dbb9125369bb0accd3344c32"
+      },
+      "bydef/harness/dfl_placement.py": {
+        "distributed_sha256": "c7069628fc6e7d862ed51319a8126c23e54685ae2d7e86d77805bf2bf33860b9",
+        "git_blob": "7c2149f59e3d0a5b41f3e03f9d4fe0d9c5aaed18"
+      },
+      "bydef/harness/dfl_plan.py": {
+        "distributed_sha256": "75972cc009c3a2606b00fb0b24136bb87126d1f28c25d565c05940d823b9b8cf",
+        "git_blob": "ac40644cf682869abdf155ebaa9b50f5b053bbe2"
+      },
+      "bydef/harness/dfl_revision.py": {
+        "distributed_sha256": "6894cdb33da2e942bd5564607c3956658bce45488e80371b1459e7b028dccc76",
+        "git_blob": "75405e088720b40db2c80e7de2210c9eac50c2d9"
+      },
+      "bydef/harness/dfl_revision_plan.py": {
+        "distributed_sha256": "aa62a87bc2a1470cb5be26823e286f003dc08a2068a0bc52c88b689596ebfc03",
+        "git_blob": "c8441695fb16e729b9ca831455ef6353296628cf"
+      },
+      "bydef/harness/dfl_runner.py": {
+        "distributed_sha256": "f2e1dde12f518b95eb8fb2d458becb0db88bcfc57d133a380dc6747326c6f48f",
+        "git_blob": "d6f567c0cea74f6f0f5077dc39f408baacec86dc"
+      },
+      "bydef/harness/metrics.py": {
+        "distributed_sha256": "21d3e68582bae9d93c8281a80db6a500613d611c0e34a564035129c7d1b83e65",
+        "git_blob": "57f48d51355441cc220b9b40aa870d94a0225567"
+      },
+      "bydef/locked_env.py": {
+        "distributed_sha256": "bd79b786474f3057184f3436418d241dbc34dc2ea19ad58834395fb26c34d9ff",
+        "git_blob": "b727351716d3540efb32af7fd5103995c97134e6"
+      },
+      "bydef/logging_utils.py": {
+        "distributed_sha256": "c1a735eea71950399418e62e44b2760e432289913a2bea86c9a392525107dc39",
+        "git_blob": "929032ef221da22a682cdf920687780f197b3a95"
+      },
+      "bydef/models/__init__.py": {
+        "distributed_sha256": "8be1590c9668c2e556f1442d4883da5e7096e73d80a8f5b798b4b2a4b1dd897e",
+        "git_blob": "e99d781f320a6352dc97c0791f00eaec529bca8f"
+      },
+      "bydef/models/cnn.py": {
+        "distributed_sha256": "ebb6421fc062a42524573342e64652f97b96d00d19e844999c4d12af04d9ab1a",
+        "git_blob": "a2c0b0686843eb3d8a4f0279aef5b7f96560ef9f"
+      },
+      "bydef/models/params.py": {
+        "distributed_sha256": "8f6a417338bc0c616671cd38806bbb05532e8bc52b5bfa25803000ba5bcdb02a",
+        "git_blob": "341ee804d452455332ddde06546f7ad91e94a06e"
+      },
+      "bydef/models/registry.py": {
+        "distributed_sha256": "3c1de3b529948a6b4b250b9e7678332ae9588df0bd275a7172fd59a5c33325cf",
+        "git_blob": "d06e85300ddbeb422ec6a84c10bf69d8a2d38e10"
+      },
+      "bydef/node/__init__.py": {
+        "distributed_sha256": "605aaa77323f7f7854dd9ac7ad488ee6831d8a67dbf91c1aee2387206c875a82",
+        "git_blob": "74833e3f93b14677ac2bec7233fbea82de6f3e68"
+      },
+      "bydef/node/dfl_peer_service.py": {
+        "distributed_sha256": "30e16e4ee4cbbb0e68c1df0af77c0c4c5e7a499865604f7e8def092ea58455d0",
+        "git_blob": "429bf959c760a06ae2e2976bf6fe9185d4136c53"
+      },
+      "bydef/privacy/__init__.py": {
+        "distributed_sha256": "e5089c89e3fed157eec4ca1a1e27f987bc77e073795d473721f21e94a3b78064",
+        "git_blob": "446f097044c49071f2d7ffae1312a88ddb08bf78"
+      },
+      "bydef/privacy/audit.py": {
+        "distributed_sha256": "9a7fd69e7bb0877674648aada23de3568ca221cfb27af0650ad62fb2982f1553",
+        "git_blob": "1aea642ada469261febe71a15261a67681aa4f08"
+      },
+      "bydef/privacy/dp.py": {
+        "distributed_sha256": "a5359c8567aa9975faa357500868fb559e3a190fba6755037dfc445c758c36e9",
+        "git_blob": "d9d8dc3c6b88a12582dc7122638e236adfe94210"
+      },
+      "bydef/seed.py": {
+        "distributed_sha256": "838c2f951b21b385d4caba61472fcce034a70577b9ae0d95aa41627e5aeddb89",
+        "git_blob": "2e3ac0d00ab656e359c406d5c4c5fb641c8ac53c"
+      },
+      "bydef/topology/__init__.py": {
+        "distributed_sha256": "cc644c426322ba48ed7cb37f3ae4f42c66f4c6723ec3c9a0f06b46a3a21a8311",
+        "git_blob": "9bebfab598db9bfcb2cb401295eea3bc1160dc7d"
+      },
+      "bydef/topology/graphs.py": {
+        "distributed_sha256": "2b597384d624bdce999378f95090722300fca6f4deb5008117fae1fde0a82d80",
+        "git_blob": "534ecbeaaa6c109d375978fd3fbf1d61118cfc48"
+      }
+    },
+    "historical_training_commit": "1ff8220a6c807f5f70b43f7dd6e527c8d7b13ec5",
+    "snapshot_sha256": "38469c061613e8ff47ac50fa97852a2b4bbd740f0ae7348b3a40df19d766f88d"
+  },
+  "factor": {
+    "effective_files": {
+      "bydef/__init__.py": {
+        "distributed_sha256": "7daa12fc780a824f9ebc58ab73f9e3c649151bd48449d454f383ac3ae1cf8789",
+        "git_blob": "a6c094a2d09e281462d1bf31f768625109244028"
+      },
+      "bydef/attacks/__init__.py": {
+        "distributed_sha256": "e5432ff2a3fd4df215c437835e83dae416b44a0189db31aa413d4d77342bd964",
+        "git_blob": "befdf417ee4c8206eb05b810d6c701e1572ffe77"
+      },
+      "bydef/attacks/strategies.py": {
+        "distributed_sha256": "1a2ba370b705da496801c1f6130d39c8396543deac24fb8991b87beb8de25fab",
+        "git_blob": "3e8607a5fae69acbe4d7adde0e9a7c94ae379880"
+      },
+      "bydef/clients/__init__.py": {
+        "distributed_sha256": "2d65189c94f0819f95772ad1cac0f4e97b7ab043a8a7cec80e23d552b46752c5",
+        "git_blob": "d9f1888acff9f354fb9d9b5e980e43c655eb7afd"
+      },
+      "bydef/clients/trainer.py": {
+        "distributed_sha256": "bed76b65f16d91254d09022a9d774533cb3e18f373b7cd2a2264751132fa5812",
+        "git_blob": "3a0d5c553c84b78fae98d19db0b44323aea59f3c"
+      },
+      "bydef/config/__init__.py": {
+        "distributed_sha256": "2c6adcd2acb4fa48668e1bd2a06aa5600f499d0cf00d30401a3625fa2dbc857d",
+        "git_blob": "10bec71eea495ab230332d9061eae323dddb7c60"
+      },
+      "bydef/config/loader.py": {
+        "distributed_sha256": "78e91d7c4d92f80ca5d0c02bbb3b7c455dde95053f8eb43644c16eeceffac584",
+        "git_blob": "95fed98a8a5c6c81f5ef16e1067e9f500abec56b"
+      },
+      "bydef/config/schema.py": {
+        "distributed_sha256": "1742739682296dab59204b5c674ec36184d30c8333aa4f0aa5f54e9c7c9d9648",
+        "git_blob": "26733c1658f1932210710cf4807094743af1884f"
+      },
+      "bydef/data/__init__.py": {
+        "distributed_sha256": "a2aff5d973021d08bdbc4454fbc024e5482daf89c4e3a5b0ecdcedf80a3cbc55",
+        "git_blob": "7a34a64e5dfafec84f61033c24d33a0867421419"
+      },
+      "bydef/data/datasets.py": {
+        "distributed_sha256": "7d2e7bd03fcabf36d1d54404e454d03d3903fe14c7c8bf79685797c54efca673",
+        "git_blob": "47846f32b7a0a7b33dfe927a9dae7fa9de07e30d"
+      },
+      "bydef/data/femnist.py": {
+        "distributed_sha256": "a38e73cd7194bb3a80c90f18237059a50b0607f71400e1c17783a9a5837f4bac",
+        "git_blob": "7f30af06c0cc351be78c688925b317d3d03a1102"
+      },
+      "bydef/data/loaders.py": {
+        "distributed_sha256": "d96f471846013b8f7b717ee5a8dc880bad1ac8fbe7368c46d20ff00fa6ac4cf9",
+        "git_blob": "717e5a1c95696e25837b2bb4d997f43306a44ae3"
+      },
+      "bydef/data/partition.py": {
+        "distributed_sha256": "e16014dfa2079218c88113cd0844ad133760f250501f0d448b176fca1fa7e86d",
+        "git_blob": "a9d6b9d4f24b1c1658897964d407741fc0390732"
+      },
+      "bydef/dfl/__init__.py": {
+        "distributed_sha256": "427105cea6cc9123459b33a5e4bc4db5427d38256baeaf2a8960242bb507fc02",
+        "git_blob": "c2fd50572e79d7685dd430f8fcd633cfb9c1c717"
+      },
+      "bydef/dfl/auth.py": {
+        "distributed_sha256": "b1bf0138b4c26e20acc19c1944b88f1a701d1179b9e52fe6f5bbc5f56a3af6dc",
+        "git_blob": "c500e0f052fdf67a9a74656e3edf932647bff986"
+      },
+      "bydef/dfl/bydef.py": {
+        "distributed_sha256": "5757c26d549401362dcd20c12240939c00b53585bc8ebdea8a7111dab24b3d4c",
+        "git_blob": "776080efa99c312ba194c98e29205c00c630c4e0"
+      },
+      "bydef/dfl/messages.py": {
+        "distributed_sha256": "a58c94f5a4986d31a0b49e9f249c6a6876e6e0d191f6366a41bee53887c40c75",
+        "git_blob": "51991fa969e73eb29da47a167b7c890bc43d9cff"
+      },
+      "bydef/dfl/mixing.py": {
+        "distributed_sha256": "b01f5fd5b14187aa9382ddf216d4cafed48b1e35f9a96df35870a8e3eb492adf",
+        "git_blob": "0fc1a5bb571ea0e22a4ff81f4c4081a1fb37571e"
+      },
+      "bydef/dfl/network.py": {
+        "distributed_sha256": "344b67b898bcafe433b0da235dd8673d403915d3b6139a3b4bafdf942dfed24c",
+        "git_blob": "fd943e334c1bb5b9fbd1e19054847478287044c9"
+      },
+      "bydef/dfl/peer.py": {
+        "distributed_sha256": "d8d0fe05e1110c200a27729fe4c636f393e8ce0072be5e93ea72684045dfcc25",
+        "git_blob": "7e8ab98fb88ee778e2edf1fd094080216935164c"
+      },
+      "bydef/env.py": {
+        "distributed_sha256": "5fe29ca017dac7a0d8d533af270b6c1a11f1e3d38b2d4a4824819309f90360d2",
+        "git_blob": "e8ea78cddcd9e4db830f944fb123ceccc78758ae"
+      },
+      "bydef/harness/__init__.py": {
+        "distributed_sha256": "ed7abb7df7a7b8aae32a21de109f905b8dab905852c3d92ff0599b47a77752d5",
+        "git_blob": "05612074afb5098e127be416fd679ab3b878a831"
+      },
+      "bydef/harness/dfl_calibration.py": {
+        "distributed_sha256": "2eb40372f64e1a6bf5f2ac342840fb371ee1ea9347004ba5b33f5ec28a6af1b7",
+        "git_blob": "67313ec85eb6c5b7e870a7e1ce9fcfb8a6a1e6bb"
+      },
+      "bydef/harness/dfl_churn.py": {
+        "distributed_sha256": "04f59f49263ea7238f4cb271345cd780e7c643a4f7c17a6ce452562e447b3db8",
+        "git_blob": "00b5ceddd8e1e0b1571dd3303c0168990dd5d88b"
+      },
+      "bydef/harness/dfl_evaluate.py": {
+        "distributed_sha256": "dd1a7e16d21b4a1608ea8e7caea04413af48292c9f2300e95968eb5f129af18d",
+        "git_blob": "e8bbfa2c9ae926c2dbb9125369bb0accd3344c32"
+      },
+      "bydef/harness/dfl_placement.py": {
+        "distributed_sha256": "c7069628fc6e7d862ed51319a8126c23e54685ae2d7e86d77805bf2bf33860b9",
+        "git_blob": "7c2149f59e3d0a5b41f3e03f9d4fe0d9c5aaed18"
+      },
+      "bydef/harness/dfl_plan.py": {
+        "distributed_sha256": "75972cc009c3a2606b00fb0b24136bb87126d1f28c25d565c05940d823b9b8cf",
+        "git_blob": "ac40644cf682869abdf155ebaa9b50f5b053bbe2"
+      },
+      "bydef/harness/dfl_runner.py": {
+        "distributed_sha256": "0b5dc2e9d800d86c70d7c1e917b67243df0c96e1eed0a24ab17ef86fbf615cdd",
+        "git_blob": "4f59a63876cb1d85d0debdf1b50cd8c27511af16"
+      },
+      "bydef/harness/metrics.py": {
+        "distributed_sha256": "21d3e68582bae9d93c8281a80db6a500613d611c0e34a564035129c7d1b83e65",
+        "git_blob": "57f48d51355441cc220b9b40aa870d94a0225567"
+      },
+      "bydef/locked_env.py": {
+        "distributed_sha256": "bd79b786474f3057184f3436418d241dbc34dc2ea19ad58834395fb26c34d9ff",
+        "git_blob": "b727351716d3540efb32af7fd5103995c97134e6"
+      },
+      "bydef/logging_utils.py": {
+        "distributed_sha256": "c1a735eea71950399418e62e44b2760e432289913a2bea86c9a392525107dc39",
+        "git_blob": "929032ef221da22a682cdf920687780f197b3a95"
+      },
+      "bydef/models/__init__.py": {
+        "distributed_sha256": "8be1590c9668c2e556f1442d4883da5e7096e73d80a8f5b798b4b2a4b1dd897e",
+        "git_blob": "e99d781f320a6352dc97c0791f00eaec529bca8f"
+      },
+      "bydef/models/cnn.py": {
+        "distributed_sha256": "4279da725b1ba52510e3b940d611680f5c9d0aafc76b5fe6219688689670ccf4",
+        "git_blob": "c573285f0d2c16450dd1d8617200c2ff3d0ba24f"
+      },
+      "bydef/models/params.py": {
+        "distributed_sha256": "8f6a417338bc0c616671cd38806bbb05532e8bc52b5bfa25803000ba5bcdb02a",
+        "git_blob": "341ee804d452455332ddde06546f7ad91e94a06e"
+      },
+      "bydef/models/registry.py": {
+        "distributed_sha256": "53c69ebf86cfbd9da264713d0c819a9d90270db00d6b5d389326ba4514692b5a",
+        "git_blob": "755ba05e800228d01810af5302ea7f9663d1974b"
+      },
+      "bydef/node/__init__.py": {
+        "distributed_sha256": "605aaa77323f7f7854dd9ac7ad488ee6831d8a67dbf91c1aee2387206c875a82",
+        "git_blob": "74833e3f93b14677ac2bec7233fbea82de6f3e68"
+      },
+      "bydef/node/dfl_peer_service.py": {
+        "distributed_sha256": "30e16e4ee4cbbb0e68c1df0af77c0c4c5e7a499865604f7e8def092ea58455d0",
+        "git_blob": "429bf959c760a06ae2e2976bf6fe9185d4136c53"
+      },
+      "bydef/privacy/__init__.py": {
+        "distributed_sha256": "e5089c89e3fed157eec4ca1a1e27f987bc77e073795d473721f21e94a3b78064",
+        "git_blob": "446f097044c49071f2d7ffae1312a88ddb08bf78"
+      },
+      "bydef/privacy/audit.py": {
+        "distributed_sha256": "9a7fd69e7bb0877674648aada23de3568ca221cfb27af0650ad62fb2982f1553",
+        "git_blob": "1aea642ada469261febe71a15261a67681aa4f08"
+      },
+      "bydef/privacy/dp.py": {
+        "distributed_sha256": "a5359c8567aa9975faa357500868fb559e3a190fba6755037dfc445c758c36e9",
+        "git_blob": "d9d8dc3c6b88a12582dc7122638e236adfe94210"
+      },
+      "bydef/seed.py": {
+        "distributed_sha256": "838c2f951b21b385d4caba61472fcce034a70577b9ae0d95aa41627e5aeddb89",
+        "git_blob": "2e3ac0d00ab656e359c406d5c4c5fb641c8ac53c"
+      },
+      "bydef/topology/__init__.py": {
+        "distributed_sha256": "cc644c426322ba48ed7cb37f3ae4f42c66f4c6723ec3c9a0f06b46a3a21a8311",
+        "git_blob": "9bebfab598db9bfcb2cb401295eea3bc1160dc7d"
+      },
+      "bydef/topology/graphs.py": {
+        "distributed_sha256": "2b597384d624bdce999378f95090722300fca6f4deb5008117fae1fde0a82d80",
+        "git_blob": "534ecbeaaa6c109d375978fd3fbf1d61118cfc48"
+      }
+    },
+    "historical_training_commit": "d209d95ad1e64cd02bbe5672e47fd66995536d36",
+    "snapshot_sha256": "9de0132e0972ec8299a834ad50a3d5b59e134a9e4db23e790a07a2707a178f80"
+  }
+}

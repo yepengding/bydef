@@ -1,0 +1,67 @@
+{
+  "balance": {
+    "candidates": {
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 1.0, \"max_grad_norm\": 1.0}": 0.22732261718750002,
+      "{\"balance_gamma\": 1.0, \"learning_rate\": 1.0, \"max_grad_norm\": 1.0}": 0.32912910156249997,
+      "{\"balance_gamma\": 3.0, \"learning_rate\": 1.0, \"max_grad_norm\": 1.0}": 0.3326079296875
+    },
+    "selected_development_taa": 0.32912910156249997,
+    "selected_gamma": 1.0
+  },
+  "cnn": {
+    "candidates": {
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 0.25, \"max_grad_norm\": 0.5}": 0.18022328125,
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 0.25, \"max_grad_norm\": 1.0}": 0.19343234374999999,
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 0.5, \"max_grad_norm\": 0.5}": 0.18823484375,
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 0.5, \"max_grad_norm\": 1.0}": 0.20026828125,
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 1.0, \"max_grad_norm\": 0.5}": 0.18891671875,
+      "{\"balance_gamma\": 0.3, \"learning_rate\": 1.0, \"max_grad_norm\": 1.0}": 0.20279
+    },
+    "floor": 0.25,
+    "runs": false,
+    "selected_development_taa": 0.20026828125,
+    "selected_learning_rate": 0.5,
+    "selected_max_grad_norm": 1.0
+  },
+  "development_manifest_sha256": {
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g0.3": "f4474275493d273e2d813867050df04011fae86aeabc14c1376cff49e7cc4fb2",
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g1": "44045880a314b2a84e70a8f871932fac9df8310ef2057bc9c2194666d8b93e1a",
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s00-g3": "e32adb3939e105e17ce47787bbec9f6792918b660fa254ffdc0d032d9cd041d2",
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g0.3": "e6dc8100a2a8b76de1216b1c2922372bf088f2ca58fb3b37f8bc6e07317bc674",
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g1": "cfdec97ccc6b2a05f5ab7bd1b05d94037aeeeda0b0e43b049bee10069b676b8a",
+    "revision-dev-balance-balance-antipodal-update-split-linear8-s01-g3": "5c19296afa2fe6281f5187746339e62b09b3b044c95d513ee153a1d171ccb3c7",
+    "revision-dev-balance-balance-clean-f4-linear8-s00-g0.3": "931553ecc5239d3d85ab0c1f9c9607d1f21af7b1dd199e34c64c02017415ee66",
+    "revision-dev-balance-balance-clean-f4-linear8-s00-g1": "f0389c6f3da4a298280aae700235354313877f5109ff879f2a5ca99d184f03f3",
+    "revision-dev-balance-balance-clean-f4-linear8-s00-g3": "3996becb24a382c7db445fdbe98c864428b2d1f6c37a2af588710e316909012c",
+    "revision-dev-balance-balance-clean-f4-linear8-s01-g0.3": "b0a224f7779bc1baa37eb998ce0df8a9ef11f8f0eb4a64b5a93f54ecd6687abc",
+    "revision-dev-balance-balance-clean-f4-linear8-s01-g1": "0bccba7a38d8dfb0a752a16de678d3cd9a72e29c7a5857f18a6342d72effeb33",
+    "revision-dev-balance-balance-clean-f4-linear8-s01-g3": "ab671cc4107610ce84a670c48c9565d2a0694f44f46de68127ca96b957552399",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g0.3": "818933f9937dc5352c1e2bf83263ebf6aaff683058fb7c2fc2262f8490a0b87b",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g1": "c1fc8ce6e0d0bde3ec73e7a2dbd724aecd41439299859d752e49a0bd489a3893",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s00-g3": "920b804e41eea0512a75058386bbeff9d6f11db47f2310d8d94f3fcf2299fb55",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g0.3": "bf67e4603714bd72ab542985922060722bf40d134f738dbd46880d627313338a",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g1": "3633304372df0d59e90e8d2f50877b4aac46ffd60d26722df98b92427f73cfd6",
+    "revision-dev-balance-balance-radius-saturating-collusion-linear8-s01-g3": "78254fd318730863d7887eb3a33d7f8624c45e26f1189e83ee6ea9b42738297c",
+    "revision-dev-balance-balance-sign-reversal-linear8-s00-g0.3": "bf2649ba04bab5807fc2e5b682ba950ee94f832dda1b08e7608d96b0be66f93c",
+    "revision-dev-balance-balance-sign-reversal-linear8-s00-g1": "b60b6f81dab1f30e13dd786b3c2315d9bdd43df00d0a4a50e63f6e026205ebed",
+    "revision-dev-balance-balance-sign-reversal-linear8-s00-g3": "219a3d8f3efd652e6fae15125a7b35ea98d2a3f216d4febe2b3093da1134af87",
+    "revision-dev-balance-balance-sign-reversal-linear8-s01-g0.3": "7804465289273ed04a7a327c9531f83c4572dd4dbc7ffe20b2146edbedcfcb56",
+    "revision-dev-balance-balance-sign-reversal-linear8-s01-g1": "78143e197237fde4532ed0c3e8d947cad62b15e1793e28d969003b8571da9850",
+    "revision-dev-balance-balance-sign-reversal-linear8-s01-g3": "7f79ea7802d4d1ba9e8eb0d0097fea4fdd5b072171e8cb0fddf3c807efbcb58e",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr0.25": "2e3ddb25fc27304d898e0d6271296d7419c82cffea0154e4cbdf7655eb8d3da5",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr0.5": "190bc39109f9b2cbced7b8cb0bcd03c91de5706df33586e0761f545c8b75b4f6",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c0.5-lr1": "5d6a69857dfeb6d9b9972f3b4a29edceeaa168ab158515153401f5dae6b95977",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr0.25": "260f804826379ff06e81698a018a4ef15c691b612606f5c2d0f502d633ddb83c",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr0.5": "cb3b0b02d1c2b8f39fd2f22638641126e9ad9e450894443f9c448540621440a4",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s00-c1-lr1": "4a90d8b787b0945e17bbbb606e7d3157d89907c30f4f725dfc0924e9057e9ba7",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr0.25": "4025c8d86b6d4a2aa57a1ae5f2c16e23667158afac601e4ad11f5858736a4368",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr0.5": "4e101f94cef1ca40b55aac50b778f94798a5699e5de858653ce40dfeaa5d9d68",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c0.5-lr1": "b203d1eab3ed4e0d4a194b1a1da03ff4ce9be732f51b0d52a4d82c4a920ebe42",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr0.25": "af516ccb9993d14c5a724d2cc5d42161c2909eaf746fffa8adf8b119d56d8f62",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr0.5": "aa9b944ba99535caa383128900486ed6fbae85cff7942bdbc4a80611eed99da3",
+    "revision-dev-cnn-noisygossip-clean-f4-dp-cnn-s01-c1-lr1": "e58f03ed9f68e6160148c9dba98a5dad9a715dbe841374e2199170ec37088394"
+  },
+  "plan_sha256": "f251df5e2947058a557eef3e6ea9bdf620928535f5554f733a8b980ab1f1c2ef",
+  "schema": "bydef.dfl.revision-selection.v1",
+  "tie_tolerance": 0.005
+}
